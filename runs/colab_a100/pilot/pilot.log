@@ -352,3 +352,179 @@ task   4 trial 0 ok    success=False 58.4s -> /content/drive/MyDrive/lost-in-han
 task  13 trial 0 ok    success=False 450.5s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F4-D4/task13__trial0.json
 task  16 trial 0 ok    success=False 323.1s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F4-D4/task16__trial0.json
 task  15 trial 0 ok    success=False 69.4s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F4-D4/task15__trial0.json
+=== clean-D4 check run 2026-11-27 20:39:06 commit a41486b
+task   2 trial 0 ok    success=True 475.0s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/clean-D4/task2__trial0.json
+task   1 trial 0 ok    success=True 491.1s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/clean-D4/task1__trial0.json
+task   3 trial 0 ok    success=True 562.0s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/clean-D4/task3__trial0.json
+task   0 trial 0 ok    success=False 647.7s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/clean-D4/task0__trial0.json
+task  11 trial 0 ok    success=True 228.0s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/clean-D4/task11__trial0.json
+task  14 trial 0 ok    success=True 206.8s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/clean-D4/task14__trial0.json
+task  13 trial 0 ok    success=False 380.2s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/clean-D4/task13__trial0.json
+task   4 trial 0 ok    success=True 518.3s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/clean-D4/task4__trial0.json
+task  16 trial 0 ok    success=True 445.4s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/clean-D4/task16__trial0.json
+task  15 trial 0 ok    success=True 186.2s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/clean-D4/task15__trial0.json
+=== pilot 2026-11-27 21:02:16 commit a41486b: 21 conditions to run, 10 not built
+=== single-clean 2026-11-27 21:02:16 commit a41486b
+task   0 trial 0 skipped (already saved)
+task   2 trial 0 skipped (already saved)
+task   3 trial 0 skipped (already saved)
+task   1 trial 0 skipped (already saved)
+task   4 trial 0 skipped (already saved)
+task  13 trial 0 skipped (already saved)
+task  14 trial 0 skipped (already saved)
+task  11 trial 0 skipped (already saved)
+task  15 trial 0 skipped (already saved)
+task  16 trial 0 skipped (already saved)
+=== clean-D0 2026-11-27 21:02:39 commit a41486b
+task   1 trial 0 skipped (already saved)
+task   3 trial 0 skipped (already saved)
+task   0 trial 0 skipped (already saved)
+task   2 trial 0 skipped (already saved)
+task  11 trial 0 skipped (already saved)
+task  14 trial 0 skipped (already saved)
+task   4 trial 0 skipped (already saved)
+task  13 trial 0 skipped (already saved)
+task  15 trial 0 skipped (already saved)
+task  16 trial 0 skipped (already saved)
+=== clean-D2 2026-11-27 21:03:01 commit a41486b
+task   3 trial 0 skipped (already saved)
+task   2 trial 0 skipped (already saved)
+task   0 trial 0 skipped (already saved)
+task   1 trial 0 skipped (already saved)
+task  13 trial 0 skipped (already saved)
+task  14 trial 0 skipped (already saved)
+task  11 trial 0 skipped (already saved)
+task   4 trial 0 skipped (already saved)
+task  16 trial 0 skipped (already saved)
+task  15 trial 0 skipped (already saved)
+=== clean-D4 2026-11-27 21:03:23 commit a41486b
+task   0 trial 0 skipped (already saved)
+task   4 trial 0 skipped (already saved)
+task  15 trial 0 skipped (already saved)
+task   2 trial 0 skipped (already saved)
+task  13 trial 0 skipped (already saved)
+task   1 trial 0 skipped (already saved)
+task  11 trial 0 skipped (already saved)
+task  16 trial 0 skipped (already saved)
+task   3 trial 0 skipped (already saved)
+task  14 trial 0 skipped (already saved)
+=== clean-D5 2026-11-27 21:03:42 commit a41486b
+task   2 trial 0 ok    success=True 329.8s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/clean-D5/task2__trial0.json
+task   0 trial 0 ok    success=True 389.2s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/clean-D5/task0__trial0.json
+task   3 trial 0 ok    success=True 412.0s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/clean-D5/task3__trial0.json
+task   1 trial 0 ok    success=False 477.1s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/clean-D5/task1__trial0.json
+task  13 trial 0 ok    success=False 244.5s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/clean-D5/task13__trial0.json
+task  14 trial 0 ok    success=True 217.0s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/clean-D5/task14__trial0.json
+task   4 trial 0 ok    success=False 280.5s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/clean-D5/task4__trial0.json
+task  11 trial 0 ok    success=True 268.0s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/clean-D5/task11__trial0.json
+=== pilot 2026-11-29 01:48:52 commit f5a6695: 10 conditions to run, 0 not built
+=== clean-D1 2026-11-29 01:48:53 commit f5a6695
+task   0 trial 0 ok    success=False 419.6s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/clean-D1/task0__trial0.json
+task   1 trial 0 ok    success=False 729.7s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/clean-D1/task1__trial0.json
+task   2 trial 0 ok    success=False 308.2s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/clean-D1/task2__trial0.json
+task   3 trial 0 ok    success=True 461.0s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/clean-D1/task3__trial0.json
+task   4 trial 0 ok    success=False 466.8s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/clean-D1/task4__trial0.json
+task  11 trial 0 ok    success=True 462.7s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/clean-D1/task11__trial0.json
+task  13 trial 0 ok    success=True 585.4s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/clean-D1/task13__trial0.json
+task  15 trial 0 ok    success=True 553.1s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/clean-D1/task15__trial0.json
+task  14 trial 0 ok    success=True 688.1s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/clean-D1/task14__trial0.json
+task  16 trial 0 ok    success=True 384.7s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/clean-D1/task16__trial0.json
+=== clean-D3 2026-11-29 02:34:53 commit f5a6695
+task   0 trial 0 ok    success=True 450.8s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/clean-D3/task0__trial0.json
+task   1 trial 0 ok    success=True 455.6s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/clean-D3/task1__trial0.json
+task   2 trial 0 ok    success=True 469.1s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/clean-D3/task2__trial0.json
+task   3 trial 0 ok    success=False 638.9s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/clean-D3/task3__trial0.json
+task  11 trial 0 ok    success=True 310.2s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/clean-D3/task11__trial0.json
+task   4 trial 0 ok    success=True 514.0s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/clean-D3/task4__trial0.json
+task  14 trial 0 ok    success=True 388.4s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/clean-D3/task14__trial0.json
+task  16 trial 0 ok    success=True 322.9s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/clean-D3/task16__trial0.json
+task  13 trial 0 ok    success=True 707.7s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/clean-D3/task13__trial0.json
+task  15 trial 0 ok    success=True 304.9s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/clean-D3/task15__trial0.json
+=== F1-D1 2026-11-29 03:16:13 commit f5a6695
+task   0 trial 0 ok    success=False 595.9s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F1-D1/task0__trial0.json
+task   2 trial 0 ok    success=True 482.3s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F1-D1/task2__trial0.json
+task   1 trial 0 ok    success=False 1229.4s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F1-D1/task1__trial0.json
+task   3 trial 0 ok    success=False 337.6s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F1-D1/task3__trial0.json
+task   4 trial 0 ok    success=False 542.6s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F1-D1/task4__trial0.json
+task  11 trial 0 ok    success=False 463.9s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F1-D1/task11__trial0.json
+task  13 trial 0 ok    success=False 955.8s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F1-D1/task13__trial0.json
+task  14 trial 0 ok    success=False 852.3s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F1-D1/task14__trial0.json
+task  15 trial 0 ok    success=False 421.4s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F1-D1/task15__trial0.json
+task  16 trial 0 ok    success=False 610.5s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F1-D1/task16__trial0.json
+=== F1-D3 2026-11-29 04:15:00 commit f5a6695
+task   0 trial 0 ok    success=True 557.3s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F1-D3/task0__trial0.json
+task   1 trial 0 ok    success=False 622.2s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F1-D3/task1__trial0.json
+task   2 trial 0 ok    success=False 523.3s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F1-D3/task2__trial0.json
+task   3 trial 0 ok    success=False 472.0s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F1-D3/task3__trial0.json
+task   4 trial 0 ok    success=False 513.9s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F1-D3/task4__trial0.json
+task  11 trial 0 ok    success=False 508.2s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F1-D3/task11__trial0.json
+task  14 trial 0 ok    success=False 436.0s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F1-D3/task14__trial0.json
+task  13 trial 0 ok    success=False 813.0s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F1-D3/task13__trial0.json
+task  16 trial 0 ok    success=False 753.1s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F1-D3/task16__trial0.json
+task  15 trial 0 ok    success=False 493.2s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F1-D3/task15__trial0.json
+=== F2-D1 2026-11-29 05:03:54 commit f5a6695
+task   1 trial 0 ok    success=False 805.9s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F2-D1/task1__trial0.json
+task   0 trial 0 ok    success=False 1176.7s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F2-D1/task0__trial0.json
+task   3 trial 0 ok    success=False 768.2s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F2-D1/task3__trial0.json
+task   2 trial 0 ok    success=False 453.3s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F2-D1/task2__trial0.json
+task  11 trial 0 ok    success=False 443.4s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F2-D1/task11__trial0.json
+task   4 trial 0 ok    success=False 570.4s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F2-D1/task4__trial0.json
+task  14 trial 0 ok    success=False 469.4s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F2-D1/task14__trial0.json
+task  16 trial 0 ok    success=True 567.8s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F2-D1/task16__trial0.json
+task  13 trial 0 ok    success=False 940.4s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F2-D1/task13__trial0.json
+task  15 trial 0 ok    success=False 429.6s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F2-D1/task15__trial0.json
+=== F2-D3 2026-11-29 06:03:59 commit f5a6695
+task   0 trial 0 ok    success=False 360.1s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F2-D3/task0__trial0.json
+task   1 trial 0 ok    success=False 474.6s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F2-D3/task1__trial0.json
+task   3 trial 0 ok    success=False 675.4s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F2-D3/task3__trial0.json
+task   2 trial 0 ok    success=False 924.2s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F2-D3/task2__trial0.json
+task  11 trial 0 ok    success=False 413.1s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F2-D3/task11__trial0.json
+task   4 trial 0 ok    success=False 583.7s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F2-D3/task4__trial0.json
+task  14 trial 0 ok    success=False 588.6s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F2-D3/task14__trial0.json
+task  13 trial 0 ok    success=False 861.8s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F2-D3/task13__trial0.json
+task  16 trial 0 ok    success=False 582.5s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F2-D3/task16__trial0.json
+task  15 trial 0 ok    success=False 487.2s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F2-D3/task15__trial0.json
+=== F3-D1 2026-11-29 06:58:09 commit f5a6695
+task   1 trial 0 ok    success=False 404.1s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F3-D1/task1__trial0.json
+task   0 trial 0 ok    success=True 505.2s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F3-D1/task0__trial0.json
+task   3 trial 0 ok    success=True 474.5s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F3-D1/task3__trial0.json
+task   2 trial 0 ok    success=True 482.6s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F3-D1/task2__trial0.json
+task  11 trial 0 ok    success=False 941.8s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F3-D1/task11__trial0.json
+task   4 trial 0 ok    success=True 1032.4s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F3-D1/task4__trial0.json
+task  14 trial 0 ok    success=True 574.0s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F3-D1/task14__trial0.json
+task  16 trial 0 ok    success=False 444.5s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F3-D1/task16__trial0.json
+task  13 trial 0 ok    success=True 905.1s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F3-D1/task13__trial0.json
+task  15 trial 0 ok    success=True 284.9s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F3-D1/task15__trial0.json
+=== F3-D3 2026-11-29 07:52:13 commit f5a6695
+task   0 trial 0 ok    success=True 382.4s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F3-D3/task0__trial0.json
+task   1 trial 0 ok    success=False 482.5s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F3-D3/task1__trial0.json
+task   2 trial 0 ok    success=True 446.7s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F3-D3/task2__trial0.json
+task   3 trial 0 ok    success=True 597.3s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F3-D3/task3__trial0.json
+task   4 trial 0 ok    success=True 596.1s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F3-D3/task4__trial0.json
+task  11 trial 0 ok    success=True 456.8s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F3-D3/task11__trial0.json
+task  14 trial 0 ok    success=False 514.0s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F3-D3/task14__trial0.json
+task  13 trial 0 ok    success=True 648.0s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F3-D3/task13__trial0.json
+task  16 trial 0 ok    success=True 249.0s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F3-D3/task16__trial0.json
+task  15 trial 0 ok    success=False 548.4s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F3-D3/task15__trial0.json
+=== F4-D1 2026-11-29 08:36:28 commit f5a6695
+task   0 trial 0 ok    success=False 79.2s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F4-D1/task0__trial0.json
+task   1 trial 0 ok    success=False 247.9s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F4-D1/task1__trial0.json
+task   2 trial 0 no_target success=False 406.7s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F4-D1/task2__trial0.json
+task   3 trial 0 ok    success=False 93.5s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F4-D1/task3__trial0.json
+task  11 trial 0 no_target success=False 112.6s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F4-D1/task11__trial0.json
+task   4 trial 0 ok    success=False 410.0s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F4-D1/task4__trial0.json
+task  13 trial 0 ok    success=False 101.0s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F4-D1/task13__trial0.json
+task  15 trial 0 ok    success=False 73.2s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F4-D1/task15__trial0.json
+task  14 trial 0 ok    success=False 927.7s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F4-D1/task14__trial0.json
+task  16 trial 0 ok    success=False 167.7s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F4-D1/task16__trial0.json
+=== F4-D3 2026-11-29 09:42:19 commit f5a6695
+task   0 trial 0 ok    success=True 79.3s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F4-D3/task0__trial0.json
+task   1 trial 0 ok    success=False 175.8s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F4-D3/task1__trial0.json
+task   2 trial 0 ok    success=True 237.5s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F4-D3/task2__trial0.json
+task   3 trial 0 ok    success=False 180.3s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F4-D3/task3__trial0.json
+task   4 trial 0 no_target success=True 563.3s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F4-D3/task4__trial0.json
+task  11 trial 0 ok    success=True 134.7s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F4-D3/task11__trial0.json
+task  13 trial 0 ok    success=True 176.0s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F4-D3/task13__trial0.json
+task  14 trial 0 ok    success=True 140.3s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F4-D3/task14__trial0.json
+task  16 trial 0 ok    success=True 70.8s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F4-D3/task16__trial0.json
+task  15 trial 0 ok    success=False 200.1s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/F4-D3/task15__trial0.json
