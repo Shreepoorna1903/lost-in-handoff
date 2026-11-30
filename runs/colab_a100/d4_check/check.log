@@ -1,0 +1,4 @@
+=== clean-D4 check run 2026-11-27 20:39:06 commit a41486b
+task   2 trial 0 ok    success=True 475.0s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/clean-D4/task2__trial0.json
+task   1 trial 0 ok    success=True 491.1s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/clean-D4/task1__trial0.json
+task   3 trial 0 ok    success=True 562.0s -> /content/drive/MyDrive/lost-in-handoff/runs/colab_a100/pilot/qwen3-8b/clean-D4/task3__trial0.json

@@ -1,0 +1,2 @@
+condition,runs,errors,solved,success,ci_low,ci_high,mean_seconds,mean_tokens,mean_llm_calls,mean_tool_calls,truncated_calls,verifier_blocks,correct_writes_blocked,lost_correct_write,lookup_runs,mean_lookups,mean_requeries,tagged_handoffs,no_target,fault_fired,passed_on,wrong_value_write,fault_induced_failure,detected,detected_without_requery,requeried,traced,verifier_named,refused,verifier_blocked_planted
+clean-D4,10,0,8,0.8,0.49,0.943,414.1,85211.9,13.7,8.8,0,,,,0/10,0.0,0.0,4/10,,,,,,,,,,,,
