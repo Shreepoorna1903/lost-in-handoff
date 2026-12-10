@@ -3,6 +3,7 @@
     python run_eval.py --condition clean-D0 --limit 10
     python run_eval.py --condition F2-D1 --tasks 0,2,11 --runs 3
     python run_eval.py --condition clean-D0 --limit 10 --shard 1/4    # 4 processes, one Ollama server
+    python run_eval.py --condition S-F2-D0 --task-file data/fp4_tasks.json  # the FP4 30-task set
 
 Records go to runs/<model>/<condition>/task<ID>__trial<K>.json. Running the same command again resumes:
 finished trials are skipped. A run that crashes is saved as an error record, not dropped, and is
@@ -92,6 +93,7 @@ def main() -> None:
     p.add_argument("--condition", required=True, choices=list(CONDITIONS))
     p.add_argument("--model", default="qwen3:8b")
     p.add_argument("--tasks", help="comma-separated task ids; otherwise the first --limit tasks")
+    p.add_argument("--task-file", help="JSON list of task ids, e.g. data/fp4_tasks.json (the FP4 set)")
     p.add_argument("--limit", type=int, default=10)
     p.add_argument("--runs", type=int, default=1, help="trials per task; trial k uses seed k")
     p.add_argument("--shard", default="", help="K/N: run every N-th task starting at K (1-based)")
@@ -104,8 +106,11 @@ def main() -> None:
                  f"See src/handoff/conditions.py.")
 
     tickets = load_tickets()
-    if a.tasks:
-        keep = set(a.tasks.split(","))
+    if a.tasks or a.task_file:
+        keep = set(a.tasks.split(",")) if a.tasks else set(json.loads(Path(a.task_file).read_text()))
+        missing = keep - {t.task_id for t in tickets}
+        if missing:
+            sys.exit(f"not eligible tasks: {', '.join(sorted(missing, key=int))}")
         tickets = [t for t in tickets if t.task_id in keep]
     else:
         tickets = tickets[: a.limit]

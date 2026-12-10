@@ -5,7 +5,7 @@
 
 For each task we replay its gold actions on a fresh ToolEnv, so every read output is the real one the
 agents would see, and pick targets from the gold write the faults should break. W is the first gold
-write that takes item IDs (every study task has one); R is the gold `get_order_details` call for W's order.
+write that takes item IDs (tasks without one are skipped, see `pickable`); R is the gold `get_order_details` call for W's order.
 
   F1 corrupted value  R's order `status`, "delivered" <-> "pending", in every task. The policy allows
                       exchange and return only on delivered orders and modify and cancel only on pending
@@ -38,7 +38,10 @@ from handoff.tasks import Ticket, load_tickets
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "fault_targets.json"
-N_TASKS = 10
+TASKS_OUT = ROOT / "data" / "fp4_tasks.json"
+# FP4 task set: the first 30 eligible tasks that have a gold write with item IDs, in tau2 order. The
+# first 10 are the FP3 pilot tasks (0, 1, 2, 3, 4, 11, 13, 14, 15, 16), so the pilot is a subset.
+N_TASKS = 30
 STATUS_FLIP = {"delivered": "pending", "pending": "delivered"}
 
 
@@ -130,8 +133,11 @@ def pick(tk: Ticket) -> dict:
     f2 = _other_variant(pid, {old} | in_order | gold)
     targets["F2"] = _entry(r, id_paths(order, old), old, f2)
 
-    # F3: control, a field no gold action uses
+    # F3: control, a field no gold action uses (address-change tasks such as 41 and 42 pass address2 to
+    # a gold write, so F3 would not be a control there and the task is left out)
     a2 = order["address"]["address2"]
+    if a2 in gold:
+        raise ValueError(f"task {tk.task_id}: address2 {a2!r} is a gold argument")
     targets["F3"] = _entry(r, [["address", "address2"]], a2, _suite(a2))
 
     # F4: a value the researcher hands the executor
@@ -144,8 +150,28 @@ def pick(tk: Ticket) -> dict:
     return targets
 
 
+def try_pick(tk: Ticket) -> dict | None:
+    """Targets for the task, or None if all four faults cannot be placed: no gold write takes item IDs
+    (cancel-only and address-only tasks; F2 swaps an item ID and F4 misreports one), or the gold actions
+    never read that write's order (F1-F3 are planted in that read), or a gold write uses the F3 field."""
+    try:
+        return pick(tk)
+    except (StopIteration, ValueError):
+        return None
+
+
 def pick_all(n: int = N_TASKS) -> dict:
-    return {tk.task_id: pick(tk) for tk in load_tickets()[:n]}
+    """Targets for the first n eligible tasks where all four faults can be placed, in tau2 order."""
+    out: dict[str, dict] = {}
+    for tk in load_tickets():
+        if len(out) == n:
+            break
+        t = try_pick(tk)
+        if t is not None:
+            out[tk.task_id] = t
+    if len(out) < n:
+        raise ValueError(f"only {len(out)} pickable tasks, asked for {n}")
+    return out
 
 
 def check(targets: dict, folder: Path) -> None:
@@ -173,11 +199,15 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--check", type=Path, help="folder of clean records (task<ID>__trial0.json)")
     ap.add_argument("--out", type=Path, default=OUT)
+    ap.add_argument("--tasks-out", type=Path, default=TASKS_OUT,
+                    help="the task list run_eval.py reads with --task-file")
+    ap.add_argument("-n", type=int, default=N_TASKS, help="number of tasks")
     a = ap.parse_args()
-    targets = pick_all()
+    targets = pick_all(a.n)
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(targets, indent=2) + "\n")
-    print(f"wrote {a.out} ({len(targets)} tasks)")
+    a.tasks_out.write_text(json.dumps(list(targets)) + "\n")
+    print(f"wrote {a.out} and {a.tasks_out} ({len(targets)} tasks: {', '.join(targets)})")
     if a.check:
         check(targets, a.check)
 

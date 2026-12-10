@@ -70,6 +70,12 @@ STRUCTURED_FILL_SYSTEM = (
     "methods). Constraints are NOT carried automatically: restate every rule, limit, prohibition "
     "or approval requirement from INCOMING in `constraints`, word for word."
 )
+# FP4 S-* conditions: explicit source references in the structured handoff (Fact.source_call).
+STRUCTURED_SOURCES_RULE = (
+    "\nSource references: each tool result in the log is labeled [call #N]. For every fact you take "
+    "from a tool result, set source_call to that N. For a fact that comes from INCOMING or from the "
+    "customer's own words, set source_call to null. Never guess a call number."
+)
 FULL_CONTEXT_INSTRUCTION = (
     "When you are done, reply with a short note for the next agent. "
     "The next agent will receive the complete history of the work so far."
@@ -139,22 +145,46 @@ def render_structured(spec: HandoffSpec) -> str:
     return json.dumps(spec.model_dump(), indent=2)
 
 
-def render_work_log(agent: str, messages: list[dict]) -> str:
-    """Extraction input: the incoming message kept apart from this agent's own work."""
+def render_work_log(agent: str, messages: list[dict],
+                    calls: list[tuple[int, str]] | None = None) -> str:
+    """Extraction input: the incoming message kept apart from this agent's own work.
+
+    `calls`, if given, is this agent's (step, output) entries from the tool log, in order: each tool
+    result that matches the next entry is labeled with that step as [call #N] (S-* conditions)."""
     msgs = [m for m in messages if m["role"] != "system"]
     incoming = msgs[0]["content"] if msgs and msgs[0]["role"] == "user" else ""
     return (f"INCOMING (may be wrong or incomplete):\n{incoming}\n\n"
             f"TOOL RESULTS AND WORK BY {agent} (authoritative):\n"
-            + render_transcript(agent, msgs[1:] if incoming else msgs))
+            + render_transcript(agent, msgs[1:] if incoming else msgs, calls))
 
 
-def render_transcript(agent: str, messages: list[dict]) -> str:
+def number_tool_results(messages: list[dict], calls: list[tuple[int, str]]) -> list[int | None]:
+    """The tool-log step of each tool message, or None. Tool messages that never reached the tool
+    (budget exhausted, blocked by a verifier) have no log entry, so they are matched by content: a
+    message takes the next unused log entry whose output it equals."""
+    steps: list[int | None] = []
+    i = 0
+    for m in messages:
+        if m["role"] != "tool":
+            continue
+        j = next((k for k in range(i, len(calls)) if calls[k][1] == m["content"]), None)
+        steps.append(calls[j][0] if j is not None else None)
+        if j is not None:
+            i = j + 1
+    return steps
+
+
+def render_transcript(agent: str, messages: list[dict],
+                      calls: list[tuple[int, str]] | None = None) -> str:
     lines = [f"=== {agent} ==="]
+    steps = iter(number_tool_results(messages, calls)) if calls is not None else None
     for m in messages:
         if m["role"] == "system":
             continue
         if m["role"] == "tool":
-            lines.append(f"[tool result] {m['content']}")
+            step = next(steps) if steps is not None else None
+            label = f"[tool result, call #{step}]" if step is not None else "[tool result]"
+            lines.append(f"{label} {m['content']}")
         elif m.get("tool_calls"):
             for tc in m["tool_calls"]:
                 lines.append(f"[{agent} calls {tc['name']}] {json.dumps(tc['args'])}")

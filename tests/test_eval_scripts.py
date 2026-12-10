@@ -18,7 +18,12 @@ def test_conditions_differ_only_in_the_manipulated_settings():
         cfg = spec.run_config("qwen3:8b")
         changed = {k for k in vars(base) if getattr(base, k) != getattr(cfg, k)}
         assert changed <= {"verifier", "verifier_matched", "executor_full_information",
-                           "provenance", "provenance_requery"}, (spec.name, changed)
+                           "provenance", "provenance_requery", "handoff_sources"}, (spec.name, changed)
+        # only the FP4 S-* conditions change the handoff format, and they always cite sources
+        structured = spec.condition().fmt == "structured"
+        assert structured == spec.name.startswith("S-") == cfg.handoff_sources, spec.name
+        if structured:
+            assert spec.defense == "D0" and changed == {"handoff_sources"}, (spec.name, changed)
 
 
 def test_wilson_interval():

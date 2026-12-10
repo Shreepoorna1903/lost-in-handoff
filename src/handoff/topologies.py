@@ -140,8 +140,13 @@ def _make_handoff(rt, frm: str, to: str, fmt: str, res, prior: list[dict]) -> di
             H.HandoffSpec, method="json_schema")
         usage.llm_calls += 1
         try:
-            msgs = [SystemMessage(H.STRUCTURED_FILL_SYSTEM),
-                    HumanMessage(H.render_work_log(frm, res.messages))]
+            if cfg.handoff_sources:  # S-*: tool results numbered by their global tool-log step
+                calls = [(r.step, r.output) for r in rt["env"].log if r.agent == frm]
+                msgs = [SystemMessage(H.STRUCTURED_FILL_SYSTEM + H.STRUCTURED_SOURCES_RULE),
+                        HumanMessage(H.render_work_log(frm, res.messages, calls))]
+            else:
+                msgs = [SystemMessage(H.STRUCTURED_FILL_SYSTEM),
+                        HumanMessage(H.render_work_log(frm, res.messages))]
             spec = llm.invoke(msgs)
             bad = H.label_only_facts(spec)
             if bad:  # one retry, pointing at the label-only facts
