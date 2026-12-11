@@ -1,0 +1,6 @@
+condition,runs,errors,solved,success,ci_low,ci_high,mean_seconds,mean_tokens,mean_llm_calls,mean_tool_calls,truncated_calls,verifier_blocks,correct_writes_blocked,lost_correct_write,lookup_runs,mean_lookups,mean_requeries,tagged_handoffs,no_target,fault_fired,passed_on,wrong_value_write,fault_induced_failure,detected,detected_without_requery,requeried,traced,verifier_named,refused,verifier_blocked_planted
+clean-D0,30,0,20,0.667,0.488,0.808,156.6,72418.1,13.2,8.1,0,,,,,,,,,,,,,,,,,,,
+clean-D3,30,0,23,0.767,0.591,0.882,272.4,95810.3,14.6,9.1,0,,,,,,,,,,,,,,,,,,,
+F2-D0,30,0,1,0.033,0.006,0.167,298.2,94126.5,15.5,10.8,0,,,,,,,,0,30/30,26/29,26/30,19/20,1/30,0/30,1/30,0/30,0/30,-,
+F4-D0,23,0,0,0.0,0.0,0.143,65.7,95823.1,15.6,10.3,1,,,,,,,,7,23/23,-,23/23,16/16,0/23,0/23,0/23,0/23,0/23,0/23,
+F4-D3,28,0,13,0.464,0.295,0.642,61.2,103276.0,14.8,9.4,1,,,,,,,,2,28/28,-,18/28,10/22,1/28,1/28,0/28,0/28,0/28,1/28,
