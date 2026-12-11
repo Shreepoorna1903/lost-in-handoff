@@ -63,6 +63,9 @@ class RunConfig:
     verifier: bool = False
     verifier_matched: bool = False
     executor_full_information: bool = False
+    # FP4 structured handoffs with source references (S-* conditions): the extractor sees each tool
+    # result labeled with its call number and fills Fact.source_call from it. No effect on free text.
+    handoff_sources: bool = False
 
     handoff_max_tokens: int = 4096  # cap on structured-handoff extraction (guards runaway JSON)
     request_timeout: float = 600.0  # seconds of silence before an Ollama call raises

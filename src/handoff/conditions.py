@@ -9,6 +9,9 @@ Names:
   clean-D0           3-agent pipeline, no fault, no defense (the baseline fault runs are compared with)
   clean-D1 ... D5    no fault, with a defense: measures over-blocking (correct writes a defense stops)
   F1-D0 ... F4-D5    fault x defense, all on the 3-agent pipeline
+  S-clean-D0, S-F1-D0 ... S-F4-D0
+                     FP4: the same pipeline with structured (Pydantic) handoffs whose facts cite the
+                     tool call they came from (Fact.source_call); everything else as in *-D0
 
 `built=False` marks a part that is not implemented yet; `run_eval.py` refuses to run it and says who owns it.
 """
@@ -44,6 +47,8 @@ DEFENSES = {
 }
 
 FIXED = {"depth": 3, "fmt": "free_text"}  # pipeline shape and handoff format, same in every condition
+# except the S-* conditions (FP4), which change only the handoff format: structured with sources.
+STRUCTURED = {"fmt": "structured", "config": {"handoff_sources": True}}
 
 
 @dataclass
@@ -55,9 +60,10 @@ class Spec:
     config: dict = field(default_factory=dict)  # RunConfig overrides for the defense
     built: bool = True
     owner: str = ""             # who is building it, while built is False
+    fmt: str = FIXED["fmt"]     # handoff format: free_text, or structured for S-*
 
     def condition(self) -> Condition:
-        return Condition(self.topology, FIXED["depth"], FIXED["fmt"])
+        return Condition(self.topology, FIXED["depth"], self.fmt)
 
     def run_config(self, model: str, seed: int = 0) -> RunConfig:
         return RunConfig(model=model, seed=seed, **self.config)
@@ -73,6 +79,12 @@ def _make() -> dict[str, Spec]:
             built = info["built"] and fault_injection_built(f)
             owner = info.get("owner") or ("" if fault_injection_built(f) else "Shreepoorna + Mandar")
             out[f"{f}-{d}"] = Spec(f"{f}-{d}", "pipeline", f, d, dict(info["config"]), built, owner)
+    # FP4: structured handoffs with source references, no defense; compared with S-clean-D0
+    for f in (None, *FAULTS):
+        name = f"S-{f or 'clean'}-D0"
+        built = f is None or fault_injection_built(f)
+        out[name] = Spec(name, "pipeline", f, "D0", dict(STRUCTURED["config"]), built,
+                         fmt=STRUCTURED["fmt"])
     return out
 
 
@@ -111,6 +123,13 @@ def fault_targets(task_id: str, fault: str) -> dict:
 
 
 CONDITIONS: dict[str, Spec] = _make()
+
+
+def clean_of(name: str) -> str:
+    """The clean condition a fault condition is compared with: same defense and handoff format, no
+    fault (F2-D4 -> clean-D4, S-F2-D0 -> S-clean-D0)."""
+    spec = CONDITIONS[name]
+    return "S-clean-D0" if spec.fmt == STRUCTURED["fmt"] else f"clean-{spec.defense}"
 BASELINE = "clean-D0"  # the pipeline baseline; a fault condition is compared with clean-<its defense>
 
 # Records saved before this file existed carry only the runner's label. Clean records map as below;

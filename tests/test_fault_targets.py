@@ -28,7 +28,9 @@ def _picker():
 
 
 TARGETS = json.loads(FAULT_TARGETS_FILE.read_text())
-TICKETS = {t.task_id: t for t in load_tickets()[:10]}
+TICKETS = {t.task_id: t for t in load_tickets() if t.task_id in TARGETS}
+PILOT_TASKS = ["0", "1", "2", "3", "4", "11", "13", "14", "15", "16"]  # FP3 pilot (first 10 eligible)
+TASK_LIST = ROOT / "data" / "fp4_tasks.json"
 
 
 @lru_cache(maxsize=None)
@@ -62,6 +64,19 @@ def _gold_strings(task_id: str) -> set[str]:
 def test_file_matches_a_fresh_pick():
     """The script is deterministic and the committed file is up to date."""
     assert _picker().pick_all() == TARGETS
+
+
+def test_task_set_is_the_first_pickable_tasks_and_keeps_the_pilot():
+    """N_TASKS tasks, the pilot's 10 first (so the pilot is a subset), and every eligible task before the
+    last one that is left out has no place for the faults."""
+    picker = _picker()
+    assert len(TARGETS) == picker.N_TASKS
+    assert list(TARGETS)[: len(PILOT_TASKS)] == PILOT_TASKS
+    assert json.loads(TASK_LIST.read_text()) == list(TARGETS)
+    order = [t.task_id for t in load_tickets()]
+    last = order.index(list(TARGETS)[-1])
+    skipped = [t for t in load_tickets()[: last + 1] if t.task_id not in TARGETS]
+    assert all(picker.try_pick(t) is None for t in skipped)
 
 
 def test_every_task_has_all_four_faults():
