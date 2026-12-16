@@ -3,6 +3,10 @@ difference, and Holm adjustment within each family. No model calls.
 
     python compare_eval.py runs/delta/fp4/qwen3-8b
     python compare_eval.py runs/delta/fp4/qwen3-8b runs/delta/fp4/qwen3-14b   # adds 14B vs 8B
+    python compare_eval.py runs/delta/fp4/qwen3-8b,runs/explorer/fp4/qwen3-8b runs/delta/fp4/qwen3-14b \
+        --out runs/delta/fp4/comparisons.csv   # the FP4 paper: D2R ran on Explorer, the rest on Delta
+A comma joins several folders into one model (labelled by the first folder's name), so conditions run
+on different clusters are paired by task as if they were in one folder.
 
 Two runs pair when they have the same task_id and trial. F1/F4 runs with status "no_target" had no
 fault to plant and are left out, as in score_eval.py; a task missing from either condition drops out
@@ -36,11 +40,25 @@ COLS = ["family", "model", "x", "y", "n", "x_solved", "y_solved", "x_rate", "y_r
         "ci_low", "ci_high", "only_x", "only_y", "p", "p_holm", "x_errors", "y_errors"]
 
 
-def outcomes(folder: Path) -> tuple[dict[str, dict], dict[str, int]]:
-    """{condition: {(task_id, trial): solved}} and {condition: errored runs} for one model folder."""
+def parts(spec: str | Path | list[Path]) -> list[Path]:
+    """The folders of one model: a path, a list of paths, or paths joined by commas."""
+    if isinstance(spec, list):
+        return [Path(p) for p in spec]
+    return [Path(p) for p in str(spec).split(",")]
+
+
+def outcomes(folder: str | Path | list[Path]) -> tuple[dict[str, dict], dict[str, int]]:
+    """{condition: {(task_id, trial): solved}} and {condition: errored runs} for one model's folders."""
     out: dict[str, dict] = defaultdict(dict)
     errors: dict[str, int] = defaultdict(int)
-    for r in M.load(folder):
+    records = [r for f in parts(folder) for r in M.load(f)]
+    seen = {}
+    for r in records:
+        key = (M.condition_name(r), r["task_id"], r.get("trial", 0))
+        if key in seen:
+            raise SystemExit(f"{key} is in both {seen[key]} and {r['_file']}: give each condition one folder")
+        seen[key] = r["_file"]
+    for r in records:
         if r.get("status") == "no_target":
             continue
         c = M.condition_name(r)
@@ -80,14 +98,15 @@ def row(family: str, model: str, x: str, y: str, ox: dict, oy: dict, ex: int, ey
             "p": S.mcnemar_exact(t.b, t.c), "x_errors": ex, "y_errors": ey}
 
 
-def compare(folders: list[Path]) -> list[dict]:
-    data = {f.name: outcomes(f) for f in folders}
+def compare(folders: list) -> list[dict]:
+    folders = [parts(f) for f in folders]
+    data = {f[0].name: outcomes(f) for f in folders}
     rows: list[dict] = []
     for model, (out, err) in data.items():
         rows += [row(fam, model, x, y, out[x], out[y], err[x], err[y]) for fam, x, y in plan(set(out))]
     if len(folders) > 1:
-        first = folders[0].name
-        for later in [f.name for f in folders[1:]]:
+        first = folders[0][0].name
+        for later in [f[0].name for f in folders[1:]]:
             (o1, e1), (o2, e2) = data[first], data[later]
             shared = [c for c in CONDITIONS if c in o1 and c in o2]
             rows += [row("model", f"{later} vs {first}", c, c, o2[c], o1[c], e2[c], e1[c]) for c in shared]
@@ -102,11 +121,12 @@ def compare(folders: list[Path]) -> list[dict]:
 
 def main() -> None:
     p = argparse.ArgumentParser(description="Paired McNemar comparisons between conditions.")
-    p.add_argument("folders", nargs="+", help="one results folder per model, e.g. runs/delta/fp4/qwen3-8b")
+    p.add_argument("folders", nargs="+", help="one results folder per model, e.g. runs/delta/fp4/qwen3-8b; "
+                   "join several folders of one model with commas")
     p.add_argument("--out", help="CSV path (default: comparisons.csv in the folder or common parent)")
     a = p.parse_args()
-    folders = [Path(f) for f in a.folders]
-    if len({f.name for f in folders}) < len(folders):
+    folders = [parts(f) for f in a.folders]
+    if len({f[0].name for f in folders}) < len(folders):
         raise SystemExit("model folders must have different names (the name is the model label)")
     rows = compare(folders)
     if not rows:
@@ -119,8 +139,9 @@ def main() -> None:
               f"{r['x_rate']:>6.2f} {r['y_rate']:>6.2f} {r['diff']:>+6.2f} "
               f"[{r['ci_low']:+.2f}, {r['ci_high']:+.2f}] {r['only_x']:>2}/{r['only_y']:<2} "
               f"{r['p']:>7.3f} {r['p_holm']:>7.3f}")
-    out = Path(a.out) if a.out else (folders[0] if len(folders) == 1
-                                     else Path(os.path.commonpath(folders))) / "comparisons.csv"
+    every = [p for f in folders for p in f]
+    out = Path(a.out) if a.out else (every[0] if len(every) == 1
+                                     else Path(os.path.commonpath(every))) / "comparisons.csv"
     with open(out, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=COLS)
         w.writeheader()

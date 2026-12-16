@@ -2,11 +2,15 @@
 (compare_eval.py). No model calls and no rescoring: rerun those two scripts first when runs change.
 
     python score_eval.py runs/delta/fp4/qwen3-8b
+    python score_eval.py runs/explorer/fp4/qwen3-8b       # D2R, run on Explorer
     python score_eval.py runs/delta/fp4/qwen3-14b
-    python compare_eval.py runs/delta/fp4/qwen3-8b runs/delta/fp4/qwen3-14b
-    python make_figures.py runs/delta/fp4/qwen3-8b runs/delta/fp4/qwen3-14b      # -> paper/
+    python compare_eval.py runs/delta/fp4/qwen3-8b,runs/explorer/fp4/qwen3-8b runs/delta/fp4/qwen3-14b \
+        --out runs/delta/fp4/comparisons.csv
+    python make_figures.py runs/delta/fp4/qwen3-8b,runs/explorer/fp4/qwen3-8b runs/delta/fp4/qwen3-14b \
+        --comparisons runs/delta/fp4/comparisons.csv      # -> paper/
 
-The first folder is the main model (the full grid); later folders are compared with it. Needs
+The first folder is the main model (the full grid); later folders are compared with it. Folders
+joined by a comma are one model whose conditions ran in different places. Needs
 matplotlib: uv pip install -e ".[figures]".
 
 Tables (paper/tables/, each as .tex for the report and .md for reading on GitHub):
@@ -56,11 +60,18 @@ def read_csv(path: Path) -> list[dict]:
         return list(csv.DictReader(f))
 
 
-def load_summary(folder: Path) -> dict[str, dict]:
-    path = folder / "summary.csv"
-    if not path.exists():
-        raise SystemExit(f"{path} is missing: run score_eval.py {folder} first.")
-    return {r["condition"]: r for r in read_csv(path)}
+def load_summary(folder: str | Path) -> dict[str, dict]:
+    """summary.csv of one model; folders joined by commas (one model run on several clusters) are merged."""
+    out: dict[str, dict] = {}
+    for part in [Path(p) for p in str(folder).split(",")]:
+        path = part / "summary.csv"
+        if not path.exists():
+            raise SystemExit(f"{path} is missing: run score_eval.py {part} first.")
+        for r in read_csv(path):
+            if r["condition"] in out:
+                raise SystemExit(f"{r['condition']} is in more than one summary.csv for {folder}")
+            out[r["condition"]] = r
+    return out
 
 
 def num(v: str) -> float | None:
@@ -308,18 +319,19 @@ def fig_model_compare(out: Path, summaries: dict[str, dict]) -> None:
 
 def main() -> None:
     p = argparse.ArgumentParser(description="Build the paper's tables and figures from scored runs.")
-    p.add_argument("folders", nargs="+", help="model folders; the first is the main model")
+    p.add_argument("folders", nargs="+", help="model folders; the first is the main model; join several "
+                   "folders of one model with commas")
     p.add_argument("--comparisons", help="comparisons.csv (default: in the folder or common parent)")
     p.add_argument("--out", default="paper", help="output folder (default: paper)")
     a = p.parse_args()
-    folders = [Path(f) for f in a.folders]
-    summaries = {f.name: load_summary(f) for f in folders}
+    summaries = {Path(f.split(",")[0]).name: load_summary(f) for f in a.folders}
+    every = [Path(p) for f in a.folders for p in f.split(",")]
     comp_path = Path(a.comparisons) if a.comparisons else (
-        folders[0] if len(folders) == 1 else Path(os.path.commonpath(folders))) / "comparisons.csv"
+        every[0] if len(every) == 1 else Path(os.path.commonpath(every))) / "comparisons.csv"
     if not comp_path.exists():
         raise SystemExit(f"{comp_path} is missing: run compare_eval.py first.")
     comps = read_csv(comp_path)
-    main_model = folders[0].name
+    main_model = Path(a.folders[0].split(",")[0]).name
 
     tables, figures = Path(a.out) / "tables", Path(a.out) / "figures"
     tables.mkdir(parents=True, exist_ok=True)

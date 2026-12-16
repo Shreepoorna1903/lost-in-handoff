@@ -3,9 +3,10 @@
 How errors spread through a tool-using multi-agent pipeline. Code for the CS 6983 Agentic AI final
 project (Group 14: Shreepoorna Purohit, Harsha Prakash, Mandar Arun, Puneet Singh Puri).
 
-**Status (Nov 30, FP3):** all 31 conditions are implemented; the pilot ran 26 of them (every
-condition except D5) on 10 tasks, 260 runs, 0 errors. Results and next steps:
-[`PROGRESS.md`](PROGRESS.md).
+**Status (Dec 16, FP4, final):** 930 runs on 30 τ²-bench retail tasks, 0 errors. 27 conditions ran on
+NCSA Delta (22 with Qwen3-8B, 5 with Qwen3-14B; `runs/delta/fp4/`) and the D2R recovery defense
+(clean, F1, F2, F4 with Qwen3-8B) on Northeastern Explorer (`runs/explorer/fp4/`). The paper is
+[`paper/report/main.tex`](paper/report/main.tex); results: [`PROGRESS.md`](PROGRESS.md).
 
 ## The study
 
@@ -41,7 +42,7 @@ git clone https://github.com/Shreepoorna1903/lost-in-handoff.git && cd lost-in-h
 git clone https://github.com/sierra-research/tau2-bench vendor/tau2-bench
 git -C vendor/tau2-bench checkout 57e54143025bec219b5726884651c98eede202e2
 uv venv --python 3.13 && uv pip install -e ".[dev]"
-.venv/bin/python -m pytest    # 189 offline tests, no model needed (about 2.5 min)
+.venv/bin/python -m pytest    # 354 offline tests, no model needed (about 4 min)
 ollama pull qwen3:8b          # needed only for real runs
 set -a; source example.env; set +a   # optional: Ollama address and parallelism
 ```
@@ -70,8 +71,12 @@ format are the same in every condition; only the fault and the defense change.
 .venv/bin/python score_eval.py runs/qwen3-8b                       # metric summaries, no model calls
 .venv/bin/python score_eval.py runs/colab_a100/pilot/qwen3-8b      # the FP3 pilot (26 conditions)
 .venv/bin/python score_eval.py runs/colab_a100/d4_check/qwen3-8b   # clean-D4 check after PR #9
-.venv/bin/python compare_eval.py runs/delta/fp4/qwen3-8b runs/delta/fp4/qwen3-14b  # paired McNemar tests
-.venv/bin/python make_figures.py runs/delta/fp4/qwen3-8b runs/delta/fp4/qwen3-14b  # paper/ tables + figures
+.venv/bin/python score_eval.py runs/delta/fp4/qwen3-8b          # FP4, Delta (also qwen3-14b)
+.venv/bin/python score_eval.py runs/explorer/fp4/qwen3-8b       # FP4 D2R, Explorer
+.venv/bin/python compare_eval.py runs/delta/fp4/qwen3-8b,runs/explorer/fp4/qwen3-8b runs/delta/fp4/qwen3-14b \
+    --out runs/delta/fp4/comparisons.csv                           # paired McNemar tests
+.venv/bin/python make_figures.py runs/delta/fp4/qwen3-8b,runs/explorer/fp4/qwen3-8b runs/delta/fp4/qwen3-14b \
+    --comparisons runs/delta/fp4/comparisons.csv                   # paper/ tables + figures
 .venv/bin/python -m pytest                                  # offline tests
 ```
 
@@ -85,6 +90,7 @@ condition marked not built in `conditions.py` would be refused with its owner's 
 `compare_eval.py` compares conditions task by task (every FP4 condition runs the same tasks): exact
 McNemar test, Newcombe 95% interval for the success-rate difference, Holm adjustment within each
 family (topology, fault, defense, handoff format, D2R recovery vs D2, model), written to `comparisons.csv`.
+Folders joined by a comma count as one model, so D2R (Explorer) pairs task by task with D2 (Delta).
 `make_figures.py` turns `summary.csv` and `comparisons.csv` into the paper's tables (`paper/tables/`,
 LaTeX and Markdown) and figures (`paper/figures/`, PDF and PNG). It rescores nothing, so run
 `score_eval.py` and `compare_eval.py` first. It needs matplotlib: `uv pip install -e ".[figures]"`.
@@ -118,7 +124,10 @@ src/handoff/
   faults.py runner.py evaluate.py       fault injection, running one ticket, grading
 tests/                 offline tests (no model)
 colab/                 notebook that runs the scripts on a Colab GPU
-runs/colab_a100/       saved records (committed; everything else under runs/ is git-ignored)
+paper/report/main.tex  the FP4 paper (ACL template; tables and figures from paper/tables, paper/figures)
+runs/delta/fp4/        FP4 records on NCSA Delta: qwen3-8b (22 conditions), qwen3-14b (5), comparisons.csv
+runs/explorer/fp4/     FP4 D2R records on Northeastern Explorer (qwen3-8b, 4 conditions)
+runs/colab_a100/       FP3 records (committed with the two above; everything else under runs/ is git-ignored)
   pilot/qwen3-8b/        FP3 pilot: 26 conditions x 10 tasks, summary.csv, pilot.log (commit per batch)
   pilot/handcheck/       20-run hand-check of the metrics (README, labels)
   d4_check/              10 clean-D4 runs after the executor instruction was added (0 lookups)
@@ -152,5 +161,5 @@ in `conditions.py`, not a code change.
 metric, all with fake models (no GPU). Pilot records are in `runs/colab_a100/`.
 
 **D4/D5 note** (full analysis: `paper/analysis/d4d5.md`, from `scripts/analyze_d4d5.py`): the provenance tool is optional, and Qwen3-8B almost never calls it (1 lookup in 49
-D4 pilot runs, 0 in the 10-run check). D5 is not reported: no D5 run records were kept. For FP4 the
-check will be enforced by the harness instead.
+D4 pilot runs, 0 in the 10-run check). D5 is not reported: no D5 run records were kept. FP4 did not
+run D4/D5; it tested source citations carried in the handoff (S-* conditions) instead.

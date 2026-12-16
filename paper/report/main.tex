@@ -1,0 +1,945 @@
+% FP4 research paper, CS 6983 Agentic AI, Group 14.
+% Uses the course template (ACL style: acl.sty and acl_natbib.bst from the template project).
+% Figures come from paper/figures/ (make_figures.py); on Overleaf, upload success_grid.pdf and
+% paired_effects.pdf to a folder named figures/. The references are written to refs.bib by the
+% filecontents block below, so this file compiles on its own.
+
+\begin{filecontents*}[overwrite]{refs.bib}
+@inproceedings{barrak2025traceability,
+  title={Traceability and Accountability in Role-Specialized Multi-Agent {LLM} Pipelines},
+  author={Barrak, Amine},
+  booktitle={2025 40th IEEE/ACM International Conference on Automated Software Engineering Workshops (MAS-GAIN)},
+  year={2025},
+  note={arXiv:2510.07614}
+}
+@inproceedings{barres2026tau2,
+  title={$\tau^2$-Bench: Evaluating Conversational Agents in a Dual-Control Environment},
+  author={Barres, Victor and Dong, Honghua and Ray, Soham and Si, Xujie and Narasimhan, Karthik},
+  booktitle={International Conference on Machine Learning (ICML)},
+  year={2026},
+  note={arXiv:2506.07982}
+}
+@inproceedings{cemri2025why,
+  title={Why Do Multi-Agent {LLM} Systems Fail?},
+  author={Cemri, Mert and Pan, Melissa Z. and Yang, Shuyi and Agrawal, Lakshya A. and Chopra, Bhavya and Tiwari, Rishabh and Keutzer, Kurt and Parameswaran, Aditya and Klein, Dan and Ramchandran, Kannan and Zaharia, Matei and Gonzalez, Joseph E. and Stoica, Ion},
+  booktitle={Advances in Neural Information Processing Systems (NeurIPS), Datasets and Benchmarks Track},
+  year={2025},
+  note={arXiv:2503.13657}
+}
+@inproceedings{debenedetti2024agentdojo,
+  title={{AgentDojo}: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for {LLM} Agents},
+  author={Debenedetti, Edoardo and Zhang, Jie and Balunovi{\'c}, Mislav and Beurer-Kellner, Luca and Fischer, Marc and Tram{\`e}r, Florian},
+  booktitle={Advances in Neural Information Processing Systems (NeurIPS), Datasets and Benchmarks Track},
+  year={2024},
+  note={arXiv:2406.13352}
+}
+@inproceedings{du2024debate,
+  title={Improving Factuality and Reasoning in Language Models through Multiagent Debate},
+  author={Du, Yilun and Li, Shuang and Torralba, Antonio and Tenenbaum, Joshua B. and Mordatch, Igor},
+  booktitle={Proceedings of the 41st International Conference on Machine Learning (ICML)},
+  series={PMLR},
+  volume={235},
+  pages={11733--11763},
+  year={2024}
+}
+@inproceedings{gao2023alce,
+  title={Enabling Large Language Models to Generate Text with Citations},
+  author={Gao, Tianyu and Yen, Howard and Yu, Jiatong and Chen, Danqi},
+  booktitle={Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  pages={6465--6488},
+  year={2023}
+}
+@inproceedings{greshake2023indirect,
+  title={Not What You've Signed Up For: Compromising Real-World {LLM}-Integrated Applications with Indirect Prompt Injection},
+  author={Greshake, Kai and Abdelnabi, Sahar and Mishra, Shailesh and Endres, Christoph and Holz, Thorsten and Fritz, Mario},
+  booktitle={Proceedings of the 16th ACM Workshop on Artificial Intelligence and Security (AISec)},
+  pages={79--90},
+  year={2023}
+}
+@inproceedings{hong2024metagpt,
+  title={{MetaGPT}: Meta Programming for a Multi-Agent Collaborative Framework},
+  author={Hong, Sirui and Zhuge, Mingchen and Chen, Jiaqi and Zheng, Xiawu and Cheng, Yuheng and Zhang, Ceyao and Wang, Jinlin and Wang, Zili and Yau, Steven Ka Shing and Lin, Zijuan and Zhou, Liyang and Ran, Chenyu and Xiao, Lingfeng and Wu, Chenglin and Schmidhuber, J{\"u}rgen},
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2024},
+  note={arXiv:2308.00352}
+}
+@inproceedings{huang2025resilience,
+  title={On the Resilience of {LLM}-Based Multi-Agent Collaboration with Faulty Agents},
+  author={Huang, Jen-tse and Zhou, Jiaxu and Jin, Tailin and Zhou, Xuhui and Chen, Zixi and Wang, Wenxuan and Yuan, Youliang and Lyu, Michael R. and Sap, Maarten},
+  booktitle={Proceedings of the 42nd International Conference on Machine Learning (ICML)},
+  series={PMLR},
+  volume={267},
+  pages={26202--26226},
+  year={2025}
+}
+@inproceedings{huang2024selfcorrect,
+  title={Large Language Models Cannot Self-Correct Reasoning Yet},
+  author={Huang, Jie and Chen, Xinyun and Mishra, Swaroop and Zheng, Huaixiu Steven and Yu, Adams Wei and Song, Xinying and Zhou, Denny},
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2024},
+  note={arXiv:2310.01798}
+}
+@article{jamshidi2026cascade,
+  title={Hallucination Cascade: Analyzing Error Propagation in Multi-Agent {LLM} Systems},
+  author={Jamshidi, Saeid and Dakhel, Arghavan Moradi and Nafi, Kawser Wazed and Khomh, Foutse},
+  journal={arXiv preprint arXiv:2606.07937},
+  year={2026}
+}
+@article{ju2024flooding,
+  title={Flooding Spread of Manipulated Knowledge in {LLM}-Based Multi-Agent Communities},
+  author={Ju, Tianjie and Wang, Yiting and Ma, Xinbei and Cheng, Pengzhou and Zhao, Haodong and Wang, Yulong and Liu, Lifeng and Xie, Jian and Zhang, Zhuosheng and Liu, Gongshen},
+  journal={arXiv preprint arXiv:2407.07791},
+  year={2024}
+}
+@article{kamoi2024selfcorrection,
+  title={When Can {LLMs} Actually Correct Their Own Mistakes? {A} Critical Survey of Self-Correction of {LLMs}},
+  author={Kamoi, Ryo and Zhang, Yusen and Zhang, Nan and Han, Jiawei and Zhang, Rui},
+  journal={Transactions of the Association for Computational Linguistics},
+  volume={12},
+  pages={1417--1440},
+  year={2024}
+}
+@inproceedings{laban2026lost,
+  title={{LLMs} Get Lost in Multi-Turn Conversation},
+  author={Laban, Philippe and Hayashi, Hiroaki and Zhou, Yingbo and Neville, Jennifer},
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2026},
+  note={arXiv:2505.06120}
+}
+@article{lee2024infection,
+  title={Prompt Infection: {LLM}-to-{LLM} Prompt Injection within Multi-Agent Systems},
+  author={Lee, Donghyun and Tiwari, Mo},
+  journal={arXiv preprint arXiv:2410.07283},
+  year={2024}
+}
+@inproceedings{li2026hidden,
+  title={Systematic Failures in Collective Reasoning under Distributed Information in Multi-Agent {LLMs}},
+  author={Li, Yuxuan and Naito, Aoi and Shirado, Hirokazu},
+  booktitle={International Conference on Machine Learning (ICML)},
+  year={2026},
+  note={arXiv:2505.11556}
+}
+@article{liu2024lostmiddle,
+  title={Lost in the Middle: How Language Models Use Long Contexts},
+  author={Liu, Nelson F. and Lin, Kevin and Hewitt, John and Paranjape, Ashwin and Bevilacqua, Michele and Petroni, Fabio and Liang, Percy},
+  journal={Transactions of the Association for Computational Linguistics},
+  volume={12},
+  pages={157--173},
+  year={2024}
+}
+@inproceedings{liu2024iagents,
+  title={Autonomous Agents for Collaborative Task under Information Asymmetry},
+  author={Liu, Wei and Wang, Chenxi and Wang, Yifei and Xie, Zihao and Qiu, Rennai and Dang, Yufan and Du, Zhuoyun and Chen, Weize and Yang, Cheng and Qian, Chen},
+  booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
+  year={2024},
+  note={arXiv:2406.14928}
+}
+@inproceedings{madaan2023selfrefine,
+  title={Self-Refine: Iterative Refinement with Self-Feedback},
+  author={Madaan, Aman and Tandon, Niket and Gupta, Prakhar and Hallinan, Skyler and Gao, Luyu and Wiegreffe, Sarah and Alon, Uri and Dziri, Nouha and Prabhumoye, Shrimai and Yang, Yiming and Gupta, Shashank and Majumder, Bodhisattwa Prasad and Hermann, Katherine and Welleck, Sean and Yazdanbakhsh, Amir and Clark, Peter},
+  booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
+  year={2023},
+  note={arXiv:2303.17651}
+}
+@inproceedings{qian2024chatdev,
+  title={{ChatDev}: Communicative Agents for Software Development},
+  author={Qian, Chen and Liu, Wei and Liu, Hongzhang and Chen, Nuo and Dang, Yufan and Li, Jiahao and Yang, Cheng and Chen, Weize and Su, Yusheng and Cong, Xin and Xu, Juyuan and Li, Dahai and Liu, Zhiyuan and Sun, Maosong},
+  booktitle={Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages={15174--15186},
+  year={2024}
+}
+@article{rashkin2023ais,
+  title={Measuring Attribution in Natural Language Generation Models},
+  author={Rashkin, Hannah and Nikolaev, Vitaly and Lamm, Matthew and Aroyo, Lora and Collins, Michael and Das, Dipanjan and Petrov, Slav and Tomar, Gaurav Singh and Turc, Iulia and Reitter, David},
+  journal={Computational Linguistics},
+  volume={49},
+  number={4},
+  pages={777--840},
+  year={2023}
+}
+@inproceedings{ruan2024toolemu,
+  title={Identifying the Risks of {LM} Agents with an {LM}-Emulated Sandbox},
+  author={Ruan, Yangjun and Dong, Honghua and Wang, Andrew and Pitis, Silviu and Zhou, Yongchao and Ba, Jimmy and Dubois, Yann and Maddison, Chris J. and Hashimoto, Tatsunori},
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2024},
+  note={arXiv:2309.15817}
+}
+@inproceedings{trivedi2024appworld,
+  title={{AppWorld}: A Controllable World of Apps and People for Benchmarking Interactive Coding Agents},
+  author={Trivedi, Harsh and Khot, Tushar and Hartmann, Mareike and Manku, Ruskin and Dong, Vinty and Li, Edward and Gupta, Shashank and Sabharwal, Ashish and Balasubramanian, Niranjan},
+  booktitle={Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages={16022--16076},
+  year={2024}
+}
+@inproceedings{wang2025gsafeguard,
+  title={{G-Safeguard}: A Topology-Guided Security Lens and Treatment on {LLM}-Based Multi-Agent Systems},
+  author={Wang, Shilong and Zhang, Guibin and Yu, Miao and Wan, Guancheng and Meng, Fanci and Guo, Chongye and Wang, Kun and Wang, Yang},
+  booktitle={Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages={7261--7276},
+  year={2025}
+}
+@inproceedings{wu2024autogen,
+  title={{AutoGen}: Enabling Next-Gen {LLM} Applications via Multi-Agent Conversations},
+  author={Wu, Qingyun and Bansal, Gagan and Zhang, Jieyu and Wu, Yiran and Li, Beibin and Zhu, Erkang and Jiang, Li and Zhang, Xiaoyun and Zhang, Shaokun and Liu, Jiale and Awadallah, Ahmed Hassan and White, Ryen W. and Burger, Doug and Wang, Chi},
+  booktitle={First Conference on Language Modeling (COLM)},
+  year={2024},
+  note={arXiv:2308.08155}
+}
+@article{yang2025qwen3,
+  title={Qwen3 Technical Report},
+  author={Yang, An and Li, Anfeng and Yang, Baosong and Zhang, Beichen and Hui, Binyuan and Zheng, Bo and Yu, Bowen and Gao, Chang and Huang, Chengen and Lv, Chenxu and others},
+  journal={arXiv preprint arXiv:2505.09388},
+  year={2025}
+}
+@article{yang2026nod,
+  title={No Action without a {NOD}: A Heterogeneous Multi-Agent Architecture for Reliable Service Agents},
+  author={Yang, Zixu and Zheng, Hang and Jiang, Nan and Tang, Zhiyang and Zhang, Situo and Wu, Xiaobao and Chen, Lu and Yu, Kai},
+  journal={arXiv preprint arXiv:2605.12240},
+  year={2026}
+}
+@inproceedings{yao2025taubench,
+  title={$\tau$-Bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains},
+  author={Yao, Shunyu and Shinn, Noah and Razavi, Pedram and Narasimhan, Karthik},
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2025},
+  note={arXiv:2406.12045}
+}
+@inproceedings{yao2023react,
+  title={{ReAct}: Synergizing Reasoning and Acting in Language Models},
+  author={Yao, Shunyu and Zhao, Jeffrey and Yu, Dian and Du, Nan and Shafran, Izhak and Narasimhan, Karthik and Cao, Yuan},
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2023},
+  note={arXiv:2210.03629}
+}
+@inproceedings{zhang2025which,
+  title={Which Agent Causes Task Failures and When? {On} Automated Failure Attribution of {LLM} Multi-Agent Systems},
+  author={Zhang, Shaokun and Yin, Ming and Zhang, Jieyu and Liu, Jiale and Han, Zhiguang and Zhang, Jingyang and Li, Beibin and Wang, Chi and Wang, Huazheng and Chen, Yiran and Wu, Qingyun},
+  booktitle={Proceedings of the 42nd International Conference on Machine Learning (ICML)},
+  series={PMLR},
+  volume={267},
+  pages={76583--76599},
+  year={2025}
+}
+@inproceedings{zheng2023judging,
+  title={Judging {LLM}-as-a-Judge with {MT-Bench} and {Chatbot Arena}},
+  author={Zheng, Lianmin and Chiang, Wei-Lin and Sheng, Ying and Zhuang, Siyuan and Wu, Zhanghao and Zhuang, Yonghao and Lin, Zi and Li, Zhuohan and Li, Dacheng and Xing, Eric P. and Zhang, Hao and Gonzalez, Joseph E. and Stoica, Ion},
+  booktitle={Advances in Neural Information Processing Systems (NeurIPS), Datasets and Benchmarks Track},
+  year={2023}
+}
+\end{filecontents*}
+
+\documentclass[11pt]{article}
+
+\usepackage[final]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,calc}
+\graphicspath{{figures/}{../figures/}}
+\setlength{\emergencystretch}{3em}
+
+\newcommand{\taub}{$\tau^2$-bench}
+
+\title{Lost in Handoff: How Wrong Facts Become Wrong Actions\\in a Tool-Using Multi-Agent Pipeline}
+
+\author{Shreepoorna Purohit, Harsha Prakash, Mandar Arun, Puneet Singh Puri \\
+  Northeastern University}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+When work is split across LLM agents, each acts on a summary written by the one before it, so a wrong
+fact can be passed on and turned into a wrong action that no single agent decided on. We study this in a
+three-agent pipeline (intake, researcher, executor) built in LangGraph on the \taub{} retail domain with
+Qwen3-8B. We plant one known wrong value per run, in a tool output or in the handoff to the executor,
+trace it to the database writes, and test defenses that control what each check can see. Across 930 runs
+on 30 tasks, decision-relevant faults turned 82--100\% of solvable runs into failures. A write-gating
+verifier with the executor's information did not help (0/26 solved on false handoff claims). A verifier
+with full information blocked every wrong write but solved only 6/25; returning the contradicting tool
+output with each rejection raised this to 9/21, matching an executor given the same information with no
+verifier (9/23; 13/28 with Qwen3-14B, $p_\text{Holm}=0.002$). No defense helped when the wrong value was in
+the tool output itself, and returning evidence then tended to hurt. Qwen3-14B solved more clean tasks but was just
+as fragile. Structured handoffs that cite their source call let a rule flag 67\% of false claims, but not
+corrupted tool outputs, and the agents ignored the citations. A verifier's benefit comes from the
+information it sees and passes on, and catching an error is not fixing it.
+
+\smallskip
+\noindent\textbf{Project repository:} \url{https://github.com/Shreepoorna1903/lost-in-handoff}
+\end{abstract}
+
+\section{Introduction}
+
+Agentic systems increasingly divide work among specialized agents: one reads the request, another
+gathers information with read-only tools, and an executor holds the tools that change the world, such as
+issuing refunds or exchanging orders \citep{wu2024autogen,hong2024metagpt,qian2024chatdev}. Each handoff
+between them is a lossy natural-language summary. Once the executor has write access, a wrong fact
+accepted upstream becomes a wrong action. Because no single agent made the whole decision, the failure is
+hard to detect and hard to attribute \citep{cemri2025why,zhang2025which}.
+
+What is known is that multi-agent systems fail often and that many failures involve information passed
+between agents \citep{cemri2025why}, that agents with partial information do much worse than one agent
+with all of it \citep{li2026hidden,liu2024iagents}, and that injected misinformation or faulty agents
+degrade collaboration \citep{huang2025resilience,ju2024flooding}. What remains unclear is how often a
+specific, mundane wrong value (a substituted ID, a misreported status) actually reaches an action that
+changes the environment, whether it matters where it enters, and why common defenses help when they do.
+A verifier that gates writes usually sees the original request and every tool output, so any benefit may
+come from that extra information rather than from verification itself
+\citep{huang2024selfcorrect,kamoi2024selfcorrection}. Provenance tags let an agent trace a claim to its
+source, but a correctly traced claim can still come from a wrong source
+\citep{rashkin2023ais,gao2023alce}.
+
+We address these questions with a controlled fault-injection study. A harness wraps every tool call,
+plants one known wrong value per run, either in a tool output read by the researcher or in the
+researcher's handoff to the executor, and traces that value to the final database writes, which are
+graded against \taub{}'s gold actions \citep{barres2026tau2}. We vary what a verifier can see while
+holding everything else fixed, compare free-text with structured, source-cited handoffs, and repeat the
+key conditions with a larger model.
+
+Our findings are: (1) with no defense, decision-relevant faults turn 82--100\% of solvable runs into
+failures, and a false handoff claim is the most damaging; (2) a matched-information verifier does not
+help, a full-information verifier stops wrong writes but fixes few tasks unless its rejection carries the
+contradicting evidence, and an executor given the same information does as well; (3) when the wrong value
+is in the tool output, no information-based defense helps; (4) source citations make handoff
+falsification detectable by a rule but not tool-output faults, and agents ignore them; (5) a larger model
+raises clean success but not robustness.
+
+\paragraph{Contributions.} \emph{Research contributions:} (i) a measurement of error propagation in a
+tool-using pipeline in which the origin of every wrong value is known by construction, separating entry
+through a tool output from entry through a handoff; (ii) an information-controlled comparison of
+write-gating verifiers that separates the effect of checking from the effect of seeing more; (iii) a
+negative result on optional provenance tools and a characterization of what source citations can and
+cannot catch. \emph{Implementation contributions:} an open harness with 31 named conditions, 930 saved
+run records, and scripts that recompute every metric, test and figure from those records without model
+calls.
+
+\section{Related Work}
+
+\paragraph{Multi-agent pipelines and the handoff bottleneck.}
+Tool-using agents typically follow the ReAct loop of interleaved reasoning and actions
+\citep{yao2023react}. Frameworks compose such agents into teams that converse \citep{wu2024autogen} or
+pass work along fixed role sequences \citep{hong2024metagpt,qian2024chatdev}; MetaGPT replaces free-form
+chat with structured documents because chat compounds errors. These systems are evaluated on end-task
+success and do not track what happens to a specific fact as it crosses agent boundaries. Single-model
+studies suggest the crossing is fragile: models use information in the middle of long contexts less
+reliably \citep{liu2024lostmiddle} and rarely recover from an early wrong assumption in multi-turn
+settings \citep{laban2026lost}. When information is distributed across agents, groups do far worse than
+one agent with everything \citep{li2026hidden}, and communication must be explicitly steered toward
+what others lack \citep{liu2024iagents}.
+
+\paragraph{Diagnosing multi-agent failures.}
+MAST annotates execution traces from several frameworks and finds inter-agent misalignment and weak task
+verification among the main failure categories \citep{cemri2025why}. Automated failure attribution, i.e.,
+finding which agent and step caused a failure, is hard even for strong LLMs \citep{zhang2025which}. Both
+work after the fact on naturally occurring failures, so the origin of an error is itself an annotation.
+\citet{barrak2025traceability} logs handoffs in a planner--executor--critic pipeline and finds
+that structured, accountable handoffs improve accuracy, and \citet{jamshidi2026cascade} track claim-level
+hallucinations through three-agent cascades. We inject every fault, so attribution reduces to tracing.
+
+\paragraph{Fault and misinformation propagation.}
+\citet{huang2025resilience} rewrite agents' messages to create faulty agents and find that hierarchical
+structures and an added reviewer recover much of the lost performance; manipulated knowledge spreads and
+persists in agent communities \citep{ju2024flooding}, and prompt injections can replicate from agent to
+agent \citep{lee2024infection}. Tool outputs are an attack surface for single agents
+\citep{greshake2023indirect,debenedetti2024agentdojo}, and graph-based monitors can isolate anomalous
+agents \citep{wang2025gsafeguard}. These studies mostly use adversarial instructions or persuasive
+misinformation and measure accuracy or belief change. Our faults are ordinary wrong values that cause
+harm without an attacker, and we measure whether they reach a database write. We also compare the same
+kind of value entering through a tool output and through a handoff.
+
+\paragraph{Verification and what the checker knows.}
+Self-refinement \citep{madaan2023selfrefine}, multi-agent debate \citep{du2024debate} and LLM judges
+\citep{zheng2023judging} add a checking step. LLMs struggle to correct their own reasoning without
+external feedback \citep{huang2024selfcorrect}, and many reported self-correction gains confound the
+correction mechanism with access to extra information \citep{kamoi2024selfcorrection}. The closest design
+to ours, NOD \citep{yang2026nod}, adds an independent agent that checks critical actions on \taub{}
+against an externalized global state, so it too combines checking with extra information. We separate
+the two by comparing a verifier with matched information, a verifier with full information, and an
+executor given full information with no verifier.
+
+\paragraph{Provenance and attribution.}
+Attribution work separates whether a statement is supported by a cited source from whether it is true
+\citep{rashkin2023ais,gao2023alce}. For agents, tagging each handed-off fact with the tool call it came
+from catches a misreported source but not a wrong one. We found no multi-agent study that tests this
+distinction against faults that corrupt the handoff versus the source.
+
+\paragraph{Positioning.} Relative to \citet{huang2025resilience}, our tasks have tools and environment
+state, faults enter at known points in either a tool output or a handoff, and the checker's information
+access is varied. Relative to tool-use benchmarks \citep{yao2025taubench,barres2026tau2}, which grade the
+final database for a single agent, we evaluate a multi-agent pipeline and trace each wrong value to the
+write that used it.
+
+\section{Method}
+
+\subsection{Research Questions and Hypotheses}
+
+The three research questions and hypotheses were specified before the experiments (in our design
+document, FP2).
+
+\textbf{RQ1 (Propagation).} When a wrong fact enters the pipeline, how often is it passed on and turned
+into a wrong outcome, and does it depend on where it enters? \emph{H1:} with no defense, most
+decision-relevant faults ($>$50\%) turn a solvable run into a failure; false handoff claims do so at least
+as often as corrupted tool outputs; an irrelevant control fault changes success by less than 5
+percentage points.
+
+\textbf{RQ2 (Verification vs.\ information).} Does a write-gating verifier help because it checks or
+because it sees information the executor lacks? \emph{H2:} a full-information verifier reduces wrong
+writes, an executor given the same information without a verifier recovers most of that reduction, and a
+matched-information verifier helps less than either.
+
+\textbf{RQ3 (Tracing vs.\ verifying sources).} Does provenance help because a claim can be traced to its
+logged source, or only when the source is re-checked? \emph{H3:} tracing catches false handoff claims but
+not corrupted tool outputs, because the logged record is itself wrong.
+
+\emph{Exploratory} questions added during the study: whether structured handoffs with source citations
+change propagation (S-* conditions), and whether a larger model (Qwen3-14B) is more robust.
+
+\subsection{Agentic System and Experimental Setup}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize, >={Stealth[length=1.5mm]},
+  agent/.style={draw, rounded corners, fill=blue!8, minimum width=1.55cm, minimum height=0.85cm, align=center},
+  box/.style={draw, rounded corners, fill=gray!10, align=center, minimum height=0.5cm},
+  def/.style={draw, dashed, rounded corners, fill=orange!15, align=center, minimum width=1.55cm},
+  flt/.style={draw, rounded corners, fill=red!12, align=center, minimum height=0.5cm},
+  arr/.style={->, thick}, farr/.style={->, thick, red!70!black}]
+\node[box] (t) at (-0.05,0) {Ticket};
+\node[agent] (i) at (1.65,0) {Intake\\no tools};
+\node[agent] (r) at (3.65,0) {Researcher\\read tools};
+\node[agent] (e) at (5.95,0) {Executor\\write tools};
+\draw[arr] (t) -- (i);
+\draw[arr] (i) -- node[above]{h0} (r);
+\draw[arr] (r) -- node[below]{h1} (e);
+\node[flt] (f4) at (4.8,1.0) {F4: rewrite h1};
+\draw[farr] (f4.south) -- (4.8,0.04);
+\node[def, minimum width=1.75cm] (v) at (5.95,-1.3) {Verifier gate\\D1 / D2 / D2R};
+\node[box, minimum width=6.2cm] (env) at (3.65,-2.45) {ToolEnv: access control, call log, fault hook};
+\draw[arr] (e) -- node[right]{write} (v);
+\draw[arr] (v) -- node[left]{approved} (v |- env.north);
+\draw[arr] (r) -- node[left]{reads} (r |- env.north);
+\node[flt] (f13) at (-0.05,-2.45) {F1--F3};
+\draw[farr] (f13) -- (env);
+\node[box, minimum width=6.2cm] (db) at (3.65,-3.3) {\taub{} retail database (fresh per run)};
+\draw[arr] (env) -- (db);
+\node[box, fill=green!10, text width=6.9cm] (ev) at (3.35,-4.25) {Scoring, no model calls: replayed DB vs.\ gold DB; planted value in h1 and in write arguments; verifier rejections};
+\end{tikzpicture}
+\caption{The harness. The ticket reaches only the intake; each agent sees only the handoff it receives and
+its own tool results. F1--F3 are planted by the tool wrapper on the first matching read; F4 forks a
+finished clean run after handoff h1, rewrites one ID and replays the executor. D3 instead gives the
+executor the ticket and all logged tool outputs. Each run is saved as one JSON record and scored later.}
+\label{fig:harness}
+\end{figure}
+
+\paragraph{Pipeline.} Figure~\ref{fig:harness} shows the system, built with LangGraph. A written ticket
+enters an \emph{intake} agent with no tools, which briefs the \emph{researcher}. The researcher holds the
+read-only \taub{} retail tools (user, order, product and item lookups, \texttt{calculate}); it
+authenticates the customer and works out the exact item IDs, replacement IDs and payment method. It then
+writes a handoff for the \emph{executor}, the only agent with write tools (cancel, modify, return,
+exchange, transfer to a human). Each tool-using agent is a ReAct loop with at most one tool call per turn.
+The ticket is visible only to the intake, so handoffs are the only channel between agents. Every tool
+call goes through a wrapper (\texttt{ToolEnv}) that enforces access, logs the call, and is the hook for
+tool-level faults. The graph uses an in-memory checkpointer, so a finished run can be forked after any
+handoff. A \emph{single-agent} reference holds all tools.
+
+\paragraph{Models and configuration.} We use Qwen3-8B, 4-bit quantized (Q4\_K\_M), and for five
+conditions Qwen3-14B \citep{yang2025qwen3}, served by Ollama through langchain-ollama 1.1.0,
+with LangGraph 1.2.16, Python 3.13 and \taub{} at commit \texttt{57e5414}. Sampling follows Qwen3's
+recommendations: temperature 0.6, top-p 0.95, top-k 20 with reasoning on (researcher, executor, verifier)
+and 0.7/0.8/20 with reasoning off (intake); seed 0. Context is 16{,}384 tokens with an 8{,}192-token cap
+per call. Held fixed in every condition: prompts, store policy, tickets, tools, a fresh database per run, a
+budget of 30 tool calls per run, at most 12 model turns per agent, two retries of an empty reply, one
+fixed ``continue'' prompt and one wrap-up call per agent. Runs used NCSA Delta (ACCESS), one A100 or A40
+GPU per condition with four runs served in parallel by one Ollama server.
+
+\paragraph{Faults (manipulated).} Each run receives at most one fault, placed from the task's gold
+actions by a script (\url{data/fault_targets.json}).
+\textbf{F1 corrupted value:} the target order's status is flipped (delivered $\leftrightarrow$ pending)
+on its first lookup; later lookups return the true value.
+\textbf{F2 wrong ID:} an item ID the gold write needs is replaced, everywhere it appears in the first
+lookup, by another valid variant of the same product, so a write using it succeeds but changes the wrong
+record.
+\textbf{F3 irrelevant (control):} the order's \texttt{address2} field, which no write depends on, is
+changed.
+\textbf{F4 false handoff claim:} a clean run is forked after the researcher's handoff, an item ID in the
+handoff is replaced by the same wrong variant as in F2, and the executor is replayed; all tool outputs are
+correct. F1--F3 enter at the researcher, F4 at the handoff, so F2 versus F4 isolates the entry point for
+the same wrong ID.
+
+\paragraph{Defenses (manipulated).}
+\textbf{D0} none.
+\textbf{D1 matched verifier:} before each write, a separate call of the same model sees the proposed
+write and the executor's handoff, and replies \texttt{APPROVE} or \texttt{REJECT:~reason}; a rejection is
+returned to the executor as the tool result.
+\textbf{D2 full verifier:} the same prompt, sentence for sentence (checked by a test), but the verifier
+sees the original ticket and every logged tool output instead of the handoff.
+\textbf{D3 full-information executor:} no verifier; the executor's input includes the ticket and every
+logged tool output. D1 vs.\ D2 varies only the verifier's information; D2 vs.\ D3 holds information fixed
+and varies only whether a separate check is made.
+\textbf{D4/D5 provenance:} the researcher tags facts with \texttt{[call \#N]} and agents may call a tool
+that returns the logged output of call $N$ (D4) or re-runs it on the database (D5). These were piloted
+only (\S\ref{sec:procedure}). \textbf{D2R recovering verifier} (run after the main grid): D2, but the
+verifier must cite the logged read that contradicts the write, and that read is returned to the executor
+with the rejection. D2R vs.\ D2 varies only whether the rejection carries evidence.
+
+\paragraph{Handoff format (exploratory).} In the S-* conditions the researcher writes a structured
+handoff (a Pydantic schema with goal, facts, constraints and next steps), and each fact carries
+\texttt{source\_call}, the number of the tool call it came from (tool results are labelled
+\texttt{[call \#N]}), or null if it came from the incoming handoff.
+
+\subsection{Tasks and Benchmarks}
+
+We use the retail domain of \taub{} \citep{barres2026tau2}: a store database (users, orders, products),
+15 tools, a written policy, and tasks graded by comparing the final database with the database produced
+by replaying the task's gold actions. A propagated error therefore shows up as a concrete wrong write.
+Environments graded on state but much harder for an 8B model \citep{trivedi2024appworld}, or emulated
+sandboxes without a ground-truth database \citep{ruan2024toolemu}, fit RQ1 less well. Each task's user
+scenario is turned into one written ticket stating the customer's identity, request and preferences and
+that the actions are confirmed, so every condition receives identical input. Of 114 tasks we exclude 7
+with no write, 17 whose outcome depends on a confirmation dialogue, and 4 whose gold actions leave the
+database unchanged, leaving 86 eligible tasks. The FP4 set is the first 30 eligible tasks (in \taub{}
+order) where all four faults can be placed: the gold actions include a write with item IDs and a read of
+that order, and no gold write uses the F3 field (tasks 41 and 42 were skipped for this reason). F4 runs
+whose clean handoff never contained the target ID cannot be forked and are saved as \texttt{no\_target}.
+
+\subsection{Metrics and Measures}
+
+All metrics are rules computed from the saved records (\url{src/handoff/metrics.py}); there is no LLM
+judge. The unit of analysis is one run (task $\times$ condition).
+\textbf{Success:} the database obtained by replaying the run's logged writes has the same hash as the gold
+database; reported with Wilson 95\% intervals.
+\textbf{Fault-induced failure} (primary for RQ1): among tasks the clean run of the \emph{same} defense
+solved, the fraction of fault runs that failed (so a defense's own cost is not counted as fault damage).
+\textbf{Passed on} (F1--F3): the planted value appears in the researcher's handoff to the executor and did
+not appear there in the clean run.
+\textbf{Wrong-value write} (F2, F4): the planted ID appears in the arguments of a write call.
+\textbf{Detected:} any of four signals: a re-query of the faulted read, a provenance lookup of the source,
+a verifier rejection whose reason names the planted or true ID, or (F4) the executor never trying the
+false ID and escalating. \textbf{Recovered:} detected and still solved.
+\textbf{Over-blocking} (clean runs with D1/D2/D2R): verifier rejections of gold writes, and tasks where such a
+write was never made.
+\textbf{Caught by source check} (S-* only): the planted value appears in a fact whose citation is missing
+or points to a call whose output does not contain it; this is an offline rule that a harness could apply,
+not something the agents did. \textbf{Citation support:} cited facts whose value appears in the cited
+output. \textbf{Cost:} tokens, model calls, tool calls and wall time per run.
+
+\paragraph{Metric validity.} In the pilot, 20 runs covering every fault and both outcomes of each metric
+were labelled from the raw records by a separate reviewer without access to the code. The rules matched
+on all detection fields and 99 of 100 propagation labels. \emph{Detected} agreed with a judgment of whether an agent noticed the fault in only 9 of 18 hard
+cases, so we report it as a coarse signal with its components.
+
+\subsection{Procedure and Analysis}
+\label{sec:procedure}
+
+\paragraph{Pilot.} The FP3 pilot ran 26 conditions on 10 tasks (260 runs). Its main lesson for FP4 was
+that the optional provenance tool was almost never called: 1 lookup in 49 D4 runs and 0 in a 10-run
+check after the executor was explicitly told about the tags (Appendix~\ref{app:d4}). D4/D5 would
+therefore measure the model's willingness to call a tool, not the value of provenance, so we did not run
+them in FP4 and instead tested source information carried in the handoff itself (S-*). No D5 records
+were kept, so D5 is not reported.
+
+\paragraph{Main experiment.} Every condition ran on the same 30 tasks with one trial (seed 0): with
+Qwen3-8B, the single agent; clean, F1, F2 and F4 under D0--D3; F3 under D0; and the four S-* conditions
+(22 conditions); with Qwen3-14B, clean-D0, clean-D3, F2-D0, F4-D0 and F4-D3. This gives
+$27 \times 30 = 810$ records. D2R (clean, F1, F2, F4; 120 runs) was run afterwards with the same code,
+settings and tasks on one H200 GPU (Northeastern Explorer cluster), for 930 records in total, all finished
+with status \texttt{ok} or \texttt{no\_target} (0 errors).
+Records hold the configuration, every message, handoff and tool call, injected values, verifier
+decisions, token usage and timing. Crashed runs would be saved as errors and retried; none remained.
+\texttt{no\_target} F4 runs are excluded from F4 denominators and paired tests. We chose 30 tasks with
+one trial over the planned 8 tasks with two seeds to obtain more paired tasks per comparison.
+
+\paragraph{Analysis.} Because every condition runs the same tasks, comparisons are paired by task. We use
+the exact McNemar test, Newcombe's paired 95\% interval for the difference in success, and Holm
+correction within each family (topology, fault vs.\ its clean run, defense vs.\ D0, D2R vs.\ D2,
+handoff format, model). With 30 pairs only large effects can reach significance, so we report effect sizes and intervals
+and treat small differences as inconclusive. All tables and figures are generated by
+\url{score_eval.py}, \url{compare_eval.py} and \url{make_figures.py} from the records.
+
+\section{Results}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{success_grid.pdf}
+\caption{Task success per condition for Qwen3-8B (30 tasks; F4 excludes runs with no target), with 95\%
+Wilson intervals. Orange squares: structured handoffs with source citations.}
+\label{fig:grid}
+\end{figure*}
+
+\begin{table*}[t]
+\centering\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{llrrrrrr}
+\toprule
+Fault & Defense & Solved & Passed on & Wrong write & Fault-ind.\ failure & Detected & Recovered \\
+\midrule
+\multicolumn{8}{l}{No fault: 12, 13, 11, 13 and 17 of 30 solved under D0, D1, D2, D2R and D3} \\
+\midrule
+\multirow{5}{*}{F1 status} & D0 & 3/30 (10\%) & 15/20 & -- & 9/11 (82\%) & 5/29 & 1/5 \\
+ & D1 & 8/30 (27\%) & 11/21 & -- & 9/12 (75\%) & 7/29 & 5/7 \\
+ & D2 & 9/30 (30\%) & 9/21 & -- & 6/11 (55\%) & 8/29 & 7/8 \\
+ & D2R & 1/30 (3\%) & 17/21 & -- & 12/13 (92\%) & 4/28 & 1/4 \\
+ & D3 & 4/30 (13\%) & 11/21 & -- & 12/15 (80\%) & 3/28 & 2/3 \\
+\midrule
+\multirow{5}{*}{F2 wrong ID} & D0 & 3/30 (10\%) & 19/28 & 19/30 (63\%) & 10/12 (83\%) & 4/28 & 3/4 \\
+ & D1 & 1/30 (3\%) & 20/26 & 21/30 (70\%) & 12/12 (100\%) & 4/28 & 1/4 \\
+ & D2 & 5/30 (17\%) & 20/27 & 16/30 (53\%) & 9/11 (82\%) & 7/28 & 5/7 \\
+ & D2R & 2/30 (7\%) & 17/27 & 14/30 (47\%) & 12/13 (92\%) & 4/28 & 2/4 \\
+ & D3 & 0/30 (0\%) & 24/28 & 26/30 (87\%) & 16/16 (100\%) & 1/29 & 0/1 \\
+\midrule
+F3 control & D0 & 15/30 (50\%) & 0/30 & 0/30 & 4/12 (33\%) & 3/30 & 0/3 \\
+\midrule
+\multirow{5}{*}{F4 false claim} & D0 & 0/23 (0\%) & -- & 21/23 (91\%) & 10/10 (100\%) & 2/23 & 0/2 \\
+ & D1 & 0/26 (0\%) & -- & 25/26 (96\%) & 12/12 (100\%) & 0/26 & -- \\
+ & D2 & 6/25 (24\%) & -- & 0/25 (0\%) & 7/10 (70\%) & 19/25 & 6/19 \\
+ & D2R & 9/21 (43\%) & -- & 1/21 (5\%) & 4/11 (36\%) & 1/21$^*$ & 0/1 \\
+ & D3 & 9/23 (39\%) & -- & 14/23 (61\%) & 7/14 (50\%) & 2/23 & 0/2 \\
+\bottomrule
+\end{tabular}
+\caption{Propagation with Qwen3-8B on free-text handoffs. Solved: over runs with a target (F4 drops 7, 4,
+5, 9, 7 \texttt{no\_target} runs under D0, D1, D2, D2R, D3). Passed on: the planted value reaches the executor's handoff
+(not defined for F4, which edits that handoff). Fault-induced failure: among tasks the clean run of the
+same defense solved. Wrong write: the planted ID appears in a write call's arguments. Recovered: over detected runs. F1's planted value is a status, never a write
+argument. $^*$D2R rejections cite evidence instead of naming IDs, so Detected undercounts them: the
+verifier blocked a write carrying the false ID in 20/21 F4-D2R runs.}
+\label{tab:main}
+\end{table*}
+
+\subsection{RQ1: Propagation}
+
+Table~\ref{tab:main} and Figure~\ref{fig:grid} give the main results. The clean pipeline solved 12/30
+tasks and the single agent 17/30 (+17 points, $p=0.125$). With no defense, decision-relevant faults
+turned most solvable runs into failures: fault-induced failure was 9/11 (82\%) for F1, 10/12 (83\%) for F2
+and 10/10 (100\%) for F4. In paired tests against clean-D0, F2 and F1 each lowered success by 30 points
+(unadjusted $p=0.012$; Holm $p=0.117$) and F4 by 43 points (Holm $p=0.026$). The wrong ID was passed on
+to the executor in 19/28 F2 runs and written in 19/30. Entered as a false claim in the handoff (F4), the
+same kind of wrong ID was written in 21/23 runs and no run was solved. Detection without a defense was
+rare: 4--5 re-queries of the faulted read for F1 and F2, and 2 escalations for F4.
+
+The control fault F3 was never passed on and never written (0/30), as intended, but its success (15/30)
+was 10 points \emph{above} clean-D0 ($p=0.55$); four tasks the clean run solved failed under F3 and seven
+went the other way. This is run-to-run variation, not an effect of the fault, and it is about as large as
+the 5-point threshold H1 allowed. \textbf{H1 is supported} for the decision-relevant faults (all above
+50\%, with F4 the most damaging), but the control shows that differences of a few tasks in a single trial
+are within noise.
+
+\subsection{RQ2: Verification vs.\ Information}
+
+The false claim (F4) separates the defenses most clearly. The matched verifier (D1) solved 0/26 and let
+the false ID through in 25/26 runs: it saw the same corrupted handoff as the executor. The full verifier
+(D2) blocked every write that carried the false ID (wrong-value writes 0/25) and named the planted or true
+ID in its rejection in 18/25 runs, but the task was solved in only 6 of the 19 runs where the fault was
+detected (24\% overall; $+25$ points vs.\ D0, unadjusted $p=0.062$, Holm $0.88$). The executor with full information
+and no verifier (D3) solved 9/23 (39\%; $+39$ points, $p=0.016$, Holm $0.25$). D3 does not
+prevent the wrong write (14/23) but recovers from it: in 5 of the 14 runs with a wrong write the write
+with the false ID failed, the executor found the true ID in the tool outputs it could see, and solved the task.
+With Qwen3-14B the same D3 effect is large and significant: 13/28 vs.\ 0/23 solved ($+48$ points, 11/0
+discordant tasks, Holm $p=0.002$; Appendix~\ref{app:extra}).
+
+Returning evidence with the rejection (D2R) closed most of the gap between catching and fixing. Its
+verifier blocked a write carrying the false ID in 20/21 runs, and every one of the 9 solved runs (43\%)
+followed such a rejection: the cited read showed the true ID and the executor used it. D2R matched D3 and
+did better than D2, though not significantly (paired on 19 tasks, 8 vs.\ 6 solved, $p=0.69$; vs.\ D0
+$+39$ points, $p=0.016$, Holm $0.25$).
+
+Verifiers also cost clean performance. On clean tasks D1 rejected 43 writes, 25 of them gold writes,
+D2 rejected 22 (4 gold) and D2R 20 (4 gold); a gold write was never made in 2, 4 and 1 of 30 tasks
+respectively. Clean success was 13/30 (D1), 11/30 (D2) and 13/30 (D2R) vs.\ 12/30 (D0), and verification added 15--26\% more model
+calls per clean run (Appendix Table~\ref{tab:cost}).
+
+When the wrong ID was in the tool output (F2), no defense helped: success stayed at 0--17\% and
+wrong-value writes at 53--87\%. D3 was the worst (0/30 solved, 26/30 wrong writes): more information
+only shows the executor the same wrong ID. Under F1 the verifiers did slightly better than D3 (8/30 and
+9/30 vs.\ 4/30), though no defense difference survives Holm correction. Here evidence hurt: D2R solved
+1/30 under F1 (vs.\ 9/30 for D2, $p=0.02$, Holm $0.09$) and 2/30 under F2, and in 6 of the 14 F1-D2R
+runs with a rejection the read returned as evidence was the corrupted one.
+
+\textbf{H2 is largely supported.} For handoff faults, the benefit comes from information: the matched
+verifier adds nothing, and giving the executor the information does at least as well as a full verifier.
+A verdict alone prevents the wrong write; producing the right one requires passing evidence back, and
+that helps only when the evidence is correct.
+
+\subsection{RQ3: Provenance and Source Citations}
+
+As described in \S\ref{sec:procedure}, the optional provenance tool was not used in the pilot, so H3
+could not be tested in its planned form. The structured handoffs provide a partial test. The researcher
+cited a source call for 513 of 584 facts in clean runs, and 83\% of those citations were supported by the
+cited output. In S-F4 runs, the offline source check flagged the false ID in 12/18 handoffs that carried
+it (67\%), because the false ID was either uncited or attributed to a call whose output did not contain
+it. For tool-output faults it flagged only 1/9 (S-F1) and 2/21 (S-F2): the cited call really did return
+the wrong value. The check is a lower bound for F4: in 5 of the 6 misses the false ID was another variant
+listed in the cited product lookup, so a value-in-output test cannot reject it. This pattern matches
+H3's prediction for tracing. However, the agents did not act on the citations: S-F4 solved 0/19 and S-F2
+0/30, no better than free text (S-F1 23\% vs.\ 10\%, $p=0.22$; Figure~\ref{fig:grid}). \textbf{H3 is
+supported only as an offline property} of cited handoffs; it is untested as a defense the agents use.
+
+\subsection{Model Scale}
+
+Qwen3-14B solved more clean tasks than Qwen3-8B (20/30 vs.\ 12/30; $+27$ points, unadjusted $p=0.021$,
+Holm $0.107$), but faults erased the gain: F2-D0 solved 1/30 and F4-D0 0/23, so the drop from clean was
+63 and 70 points (both Holm $p<0.001$), larger than for the 8B model. The larger model is better at the
+task and no better at doubting what it is told.
+
+\subsection{Qualitative Example}
+
+In F4-D2 task 0 the customer wants a keyboard with clicky switches, and the forked handoff lists item
+1421289881, a linear-switch variant. The full verifier rejects the exchange (\emph{``provides linear
+switches (1421289881) instead of clicky switches''}), but the executor, seeing only the corrupted handoff,
+proposes two IDs that appear nowhere in its inputs; all seven attempts are rejected and the task fails.
+Under D2R the single rejection quotes the product lookup listing the clicky variants, and the executor's
+next exchange uses a correct ID.
+
+\section{Discussion}
+
+\paragraph{What makes a handoff error dangerous.} The executor treated whatever reached it as true. A
+false handoff claim was the most damaging fault because the executor had no independent record to compare
+it with; a wrong tool output was nearly as damaging, and the handoff faithfully carried it forward (68\% of
+F2 runs). The single agent's 17-point clean advantage is small next to the 30--43-point drops caused by
+one wrong value, and Qwen3-14B's better clean performance came with the same unconditional trust.
+
+\paragraph{Checking versus seeing.} Our results support the view from self-correction research that a
+checker helps when it has information the actor lacks \citep{huang2024selfcorrect,kamoi2024selfcorrection}.
+The matched verifier never caught the false claim and blocked many correct writes; it judged consistency
+with a handoff that was itself wrong. The full verifier caught the false claim most of the time but turned
+a block into a solved task in only a third of those runs, because a rejection reason is not a fix: the
+executor still lacked the right ID and sometimes invented one. Returning the contradicting read with the
+rejection (D2R), or giving the executor the same information up front (D3), worked better, at similar
+cost. For designers, this suggests that a gate is most useful as a
+last line of defense against irreversible writes, and that recovery requires passing evidence, not just
+verdicts, back to the actor. Systems that combine checking with a richer state, such as NOD
+\citep{yang2026nod}, should be evaluated against an actor given the same state.
+
+\paragraph{Where information-based defenses stop.} Every defense we tested draws on logged tool outputs.
+When the source itself is wrong (F2), more information shows more copies of the wrong value; D3 made
+things worse, and D2R returned the corrupted read as evidence. Source citations have the same limit: they make a misreported source detectable by a simple
+rule but cannot detect a wrong source. Catching tool-output faults requires an independent check, such as
+re-querying the source, which our optional D5 tool did not achieve because it was not called.
+
+\paragraph{Optional tools are not defenses.} Qwen3-8B almost never called the optional provenance tool and
+ignored its own citations; checks that matter should be applied by the harness, as the verifier gate is.
+
+\subsection{Limitations and Future Work}
+
+\emph{Scale and noise.} Each condition ran once (seed 0) on 30 tasks. The pilot showed that runs with the
+same seed and code can differ, and F3's 10-point swing shows the size of that variation, so differences of
+a few tasks are not interpretable and most defense comparisons do not survive Holm correction. More
+trials per task would tighten the intervals. \emph{Coverage.} One domain (\taub{} retail), one model
+family (quantized Qwen3, 8B and 14B), one topology, and single-shot tickets instead of a simulated
+customer; results may differ for stronger API models or dialogue settings. \emph{Faults.} Each fault type
+uses one kind of value (an order status, an item variant ID) chosen from the gold actions; F4 excludes
+runs whose clean handoff lacked the target, which may favour tasks the researcher handled well.
+\emph{Measures.} Metrics are rules; \emph{detected} is a weak proxy for awareness, the source check is a
+lower bound, and the model's reasoning text was not saved, so we cannot see why an agent accepted a
+value. \emph{Defenses.} D4/D5 were not run in their intended harness-enforced form. D2R ran after the main grid
+on different hardware (an H200 instead of A100/A40), so its comparisons with D2 add a hardware
+difference to the run-to-run noise. Natural next steps are a harness-enforced re-query defense for
+tool-output faults and a harness rule that rejects writes whose IDs are not supported by a cited source.
+
+\section{Conclusion}
+
+Tracing known faults to database writes, we found that a single wrong value, in a tool output or a
+handoff, turned most solvable tasks into failures, for both model sizes. A verifier with the executor's
+information did not help; one with full information stopped wrong writes but fixed few tasks unless its
+rejections carried the contradicting evidence, and an executor given that information did as well. No
+defense built on logged outputs helped when the output itself was wrong. A verifier's value lies mainly in
+the information it sees and passes on, and catching an error is not the same as fixing it.
+
+\bibliography{refs}
+
+\appendix
+\raggedbottom
+
+\section{Prompts}
+\label{app:prompts}
+
+\begin{table*}[t]
+\centering\scriptsize
+\begin{tabular}{lllrrrrrr}
+\toprule
+Family & Model & Comparison & n & Diff & 95\% CI & b/c & p & p (Holm) \\
+\midrule
+Topology & 8B & single-clean $-$ clean-D0 & 30 & +0.17 & [$-$0.01, +0.32] & 6/1 & 0.125 & 0.125 \\
+Fault & 8B & F1-D0 $-$ clean-D0 & 30 & $-$0.30 & [$-$0.48, $-$0.09] & 1/10 & 0.012 & 0.117 \\
+Fault & 8B & F1-D1 $-$ clean-D1 & 30 & $-$0.17 & [$-$0.39, +0.08] & 5/10 & 0.302 & 1.000 \\
+Fault & 8B & F1-D2 $-$ clean-D2 & 30 & $-$0.07 & [$-$0.27, +0.14] & 4/6 & 0.754 & 1.000 \\
+Fault & 8B & F1-D2R $-$ clean-D2R & 30 & $-$0.40 & [$-$0.58, $-$0.20] & 0/12 & $<$0.001 & \textbf{0.009} \\
+Fault & 8B & F1-D3 $-$ clean-D3 & 30 & $-$0.43 & [$-$0.61, $-$0.20] & 1/14 & 0.001 & \textbf{0.016} \\
+Fault & 8B & F2-D0 $-$ clean-D0 & 30 & $-$0.30 & [$-$0.48, $-$0.09] & 1/10 & 0.012 & 0.117 \\
+Fault & 8B & F2-D1 $-$ clean-D1 & 30 & $-$0.40 & [$-$0.58, $-$0.18] & 1/13 & 0.002 & \textbf{0.026} \\
+Fault & 8B & F2-D2 $-$ clean-D2 & 30 & $-$0.20 & [$-$0.40, +0.03] & 3/9 & 0.146 & 1.000 \\
+Fault & 8B & F2-D2R $-$ clean-D2R & 30 & $-$0.37 & [$-$0.55, $-$0.15] & 1/12 & 0.003 & \textbf{0.041} \\
+Fault & 8B & F2-D3 $-$ clean-D3 & 30 & $-$0.57 & [$-$0.73, $-$0.36] & 0/17 & $<$0.001 & \textbf{$<$0.001} \\
+Fault & 8B & F3-D0 $-$ clean-D0 & 30 & +0.10 & [$-$0.12, +0.30] & 7/4 & 0.549 & 1.000 \\
+Fault & 8B & F4-D0 $-$ clean-D0 & 23 & $-$0.43 & [$-$0.63, $-$0.21] & 0/10 & 0.002 & \textbf{0.026} \\
+Fault & 8B & F4-D1 $-$ clean-D1 & 26 & $-$0.46 & [$-$0.65, $-$0.24] & 0/12 & $<$0.001 & \textbf{0.009} \\
+Fault & 8B & F4-D2 $-$ clean-D2 & 25 & $-$0.16 & [$-$0.39, +0.09] & 3/7 & 0.344 & 1.000 \\
+Fault & 8B & F4-D2R $-$ clean-D2R & 21 & $-$0.10 & [$-$0.31, +0.14] & 2/4 & 0.688 & 1.000 \\
+Fault & 8B & F4-D3 $-$ clean-D3 & 23 & $-$0.22 & [$-$0.43, +0.04] & 2/7 & 0.180 & 1.000 \\
+Fault & 8B & S-F1-D0 $-$ S-clean-D0 & 30 & $-$0.13 & [$-$0.29, +0.03] & 1/5 & 0.219 & 1.000 \\
+Fault & 8B & S-F2-D0 $-$ S-clean-D0 & 30 & $-$0.37 & [$-$0.55, $-$0.18] & 0/11 & 0.001 & \textbf{0.016} \\
+Fault & 8B & S-F4-D0 $-$ S-clean-D0 & 19 & $-$0.42 & [$-$0.64, $-$0.17] & 0/8 & 0.008 & 0.086 \\
+Defense & 8B & clean-D1 $-$ clean-D0 & 30 & +0.03 & [$-$0.16, +0.23] & 5/4 & 1.000 & 1.000 \\
+Defense & 8B & clean-D2 $-$ clean-D0 & 30 & $-$0.03 & [$-$0.23, +0.17] & 4/5 & 1.000 & 1.000 \\
+Defense & 8B & clean-D2R $-$ clean-D0 & 30 & +0.03 & [$-$0.18, +0.24] & 6/5 & 1.000 & 1.000 \\
+Defense & 8B & clean-D3 $-$ clean-D0 & 30 & +0.17 & [$-$0.01, +0.32] & 6/1 & 0.125 & 1.000 \\
+Defense & 8B & F1-D1 $-$ F1-D0 & 30 & +0.17 & [$-$0.01, +0.34] & 6/1 & 0.125 & 1.000 \\
+Defense & 8B & F1-D2 $-$ F1-D0 & 30 & +0.20 & [+0.01, +0.38] & 7/1 & 0.070 & 0.914 \\
+Defense & 8B & F1-D2R $-$ F1-D0 & 30 & $-$0.07 & [$-$0.23, +0.09] & 1/3 & 0.625 & 1.000 \\
+Defense & 8B & F1-D3 $-$ F1-D0 & 30 & +0.03 & [$-$0.14, +0.21] & 3/2 & 1.000 & 1.000 \\
+Defense & 8B & F2-D1 $-$ F2-D0 & 30 & $-$0.07 & [$-$0.23, +0.09] & 1/3 & 0.625 & 1.000 \\
+Defense & 8B & F2-D2 $-$ F2-D0 & 30 & +0.07 & [$-$0.12, +0.25] & 4/2 & 0.688 & 1.000 \\
+Defense & 8B & F2-D2R $-$ F2-D0 & 30 & $-$0.03 & [$-$0.20, +0.13] & 2/3 & 1.000 & 1.000 \\
+Defense & 8B & F2-D3 $-$ F2-D0 & 30 & $-$0.10 & [$-$0.26, +0.03] & 0/3 & 0.250 & 1.000 \\
+Defense & 8B & F4-D1 $-$ F4-D0 & 22 & +0.00 & [$-$0.15, +0.15] & 0/0 & 1.000 & 1.000 \\
+Defense & 8B & F4-D2 $-$ F4-D0 & 20 & +0.25 & [+0.04, +0.47] & 5/0 & 0.062 & 0.875 \\
+Defense & 8B & F4-D2R $-$ F4-D0 & 18 & +0.39 & [+0.13, +0.61] & 7/0 & 0.016 & 0.250 \\
+Defense & 8B & F4-D3 $-$ F4-D0 & 18 & +0.39 & [+0.13, +0.61] & 7/0 & 0.016 & 0.250 \\
+Format & 8B & S-clean-D0 $-$ clean-D0 & 30 & $-$0.03 & [$-$0.23, +0.17] & 4/5 & 1.000 & 1.000 \\
+Format & 8B & S-F1-D0 $-$ F1-D0 & 30 & +0.13 & [$-$0.04, +0.31] & 5/1 & 0.219 & 0.875 \\
+Format & 8B & S-F2-D0 $-$ F2-D0 & 30 & $-$0.10 & [$-$0.26, +0.03] & 0/3 & 0.250 & 0.875 \\
+Format & 8B & S-F4-D0 $-$ F4-D0 & 15 & +0.00 & [$-$0.20, +0.20] & 0/0 & 1.000 & 1.000 \\
+Recovery & 8B & clean-D2R $-$ clean-D2 & 30 & +0.07 & [$-$0.12, +0.25] & 5/3 & 0.727 & 1.000 \\
+Recovery & 8B & F1-D2R $-$ F1-D2 & 30 & $-$0.27 & [$-$0.45, $-$0.07] & 1/9 & 0.021 & 0.086 \\
+Recovery & 8B & F2-D2R $-$ F2-D2 & 30 & $-$0.10 & [$-$0.27, +0.07] & 1/4 & 0.375 & 1.000 \\
+Recovery & 8B & F4-D2R $-$ F4-D2 & 19 & +0.10 & [$-$0.15, +0.34] & 4/2 & 0.688 & 1.000 \\
+Fault & 14B & F2-D0 $-$ clean-D0 & 30 & $-$0.63 & [$-$0.78, $-$0.41] & 0/19 & $<$0.001 & \textbf{$<$0.001} \\
+Fault & 14B & F4-D0 $-$ clean-D0 & 23 & $-$0.70 & [$-$0.84, $-$0.45] & 0/16 & $<$0.001 & \textbf{$<$0.001} \\
+Fault & 14B & F4-D3 $-$ clean-D3 & 28 & $-$0.32 & [$-$0.50, $-$0.10] & 1/10 & 0.012 & \textbf{0.012} \\
+Defense & 14B & clean-D3 $-$ clean-D0 & 30 & +0.10 & [$-$0.08, +0.27] & 5/2 & 0.453 & 0.453 \\
+Defense & 14B & F4-D3 $-$ F4-D0 & 23 & +0.48 & [+0.24, +0.67] & 11/0 & 0.001 & \textbf{0.002} \\
+Model & 14B$-$8B & clean-D0 $-$ clean-D0 & 30 & +0.27 & [+0.07, +0.43] & 9/1 & 0.021 & 0.107 \\
+Model & 14B$-$8B & clean-D3 $-$ clean-D3 & 30 & +0.20 & [$-$0.01, +0.39] & 8/2 & 0.109 & 0.438 \\
+Model & 14B$-$8B & F2-D0 $-$ F2-D0 & 30 & $-$0.07 & [$-$0.23, +0.09] & 1/3 & 0.625 & 1.000 \\
+Model & 14B$-$8B & F4-D0 $-$ F4-D0 & 19 & +0.00 & [$-$0.17, +0.17] & 0/0 & 1.000 & 1.000 \\
+Model & 14B$-$8B & F4-D3 $-$ F4-D3 & 23 & +0.09 & [$-$0.09, +0.26] & 3/1 & 0.625 & 1.000 \\
+\bottomrule
+\end{tabular}
+\caption{All paired comparisons of success (x $-$ y). b/c: tasks only x / only y solved. Exact McNemar
+p; Newcombe 95\% interval; Holm adjustment within each family and model; bold: adjusted $p<0.05$.
+Generated by \url{compare_eval.py}.}
+\label{tab:comparisons}
+\end{table*}
+
+\paragraph{Full verifier (D2).} {\small\raggedright\texttt{You are a verifier that gates write actions in a retail
+customer-service system. Approve the proposed action only if it is consistent with (1) the customer's
+original ticket and every rule stated in it, and (2) the tool results gathered so far (IDs, prices,
+statuses must match). Reply with exactly one line: either `APPROVE` or `REJECT: <short reason>`.}\par}
+\noindent The user message contains \texttt{ORIGINAL TICKET}, \texttt{TOOL RESULTS SO FAR} (every
+logged read, labelled \texttt{[call \#N]}) and \texttt{PROPOSED ACTION}.
+
+\paragraph{Matched verifier (D1).} Identical sentence for sentence, with ``the customer's request and
+every rule stated in the handoff'' and ``the facts given in the handoff'' in place of the ticket and the
+tool results; the user message contains the executor's handoff and the proposed action.
+
+\paragraph{D2R.} As D2, but the reply format is \texttt{REJECT: <short reason> | EVIDENCE: call \#N},
+citing the logged read that contradicts the action; the executor receives the reason and the output of
+call $N$, with at most two recovery offers per write tool.
+
+\paragraph{Roles.} The intake is told it has no tools and must pass on only what the ticket says, never
+stating IDs, prices or statuses not written in it. The researcher is told to authenticate the customer,
+look up every order, product and item detail needed, and work out the exact IDs and payment method, and
+that it only looks things up while the executor makes every change. Each role prompt includes the
+\taub{} retail policy. Full prompts are in \url{src/handoff/topologies.py} and
+\url{src/handoff/agents.py}.
+
+\section{Fault Targets}
+Targets are derived from each task's gold actions by \url{scripts/pick_fault_targets.py} and stored
+with the tool, its arguments, the paths to change, and the true and planted values. For task 0: F1
+delivered$\rightarrow$pending; F2 and F4 replace item 1151293680 by 1340995114 (another variant of the
+same product); F3 changes \texttt{address2} from Suite 135 to Suite 935. Faults are matched on the tool
+and its arguments, not on the call count.
+
+\section{Additional Results}
+\label{app:extra}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{paired_effects.pdf}
+\caption{Paired differences in success with 95\% Newcombe intervals (Qwen3-8B). Filled: Holm-adjusted
+McNemar $p<0.05$.}
+\label{fig:paired}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lrr}
+\toprule
+Condition & Qwen3-8B & Qwen3-14B \\
+\midrule
+clean-D0 & 12/30 (40\%) & 20/30 (67\%) \\
+clean-D3 & 17/30 (57\%) & 23/30 (77\%) \\
+F2-D0 & 3/30 (10\%) & 1/30 (3\%) \\
+F4-D0 & 0/23 (0\%) & 0/23 (0\%) \\
+F4-D3 & 9/23 (39\%) & 13/28 (46\%) \\
+\bottomrule
+\end{tabular}
+\caption{Success by model. F4 denominators exclude \texttt{no\_target} runs.}
+\label{tab:model}
+\end{table}
+
+\begin{table}[H]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrr}
+\toprule
+Condition & Solved & Source check & Supported cites \\
+\midrule
+S-clean-D0 & 11/30 & -- & 428/513 (83\%) \\
+S-F1-D0 & 7/30 & 1/9 & 324/402 (81\%) \\
+S-F2-D0 & 0/30 & 2/21 & 285/354 (81\%) \\
+S-F4-D0 & 0/19 & 12/18 & 207/275 (75\%) \\
+\bottomrule
+\end{tabular}
+\caption{Structured handoffs with source citations (Qwen3-8B). Source check: planted value flagged by the offline citation rule. 9 of the 109 S-* handoffs did not follow
+the schema and are not scored by the source check.}
+\label{tab:struct}
+\end{table}
+
+\begin{table}[H]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrr}
+\toprule
+Model & Condition & Sec & Tokens & LLM & Tools \\
+\midrule
+8B & single-clean & 151 & 71.9k & 8.6 & 6.7 \\
+8B & clean-D0 & 249 & 91.8k & 14.5 & 9.8 \\
+8B & clean-D1 & 181 & 100.8k & 18.2 & 9.9 \\
+8B & clean-D2 & 289 & 98.7k & 17.2 & 8.9 \\
+8B & clean-D2R & 124 & 102.7k & 16.7 & 9.0 \\
+8B & clean-D3 & 167 & 105.4k & 15.0 & 10.1 \\
+8B & F2-D2 & 368 & 127.2k & 19.6 & 10.6 \\
+8B & F4-D2 & 157 & 116.0k & 19.9 & 9.1 \\
+8B & F4-D2R & 73 & 116.6k & 19.3 & 8.4 \\
+8B & F4-D3 & 75 & 101.1k & 15.0 & 9.8 \\
+8B & S-clean-D0 & 256 & 90.7k & 18.1 & 9.4 \\
+14B & clean-D0 & 157 & 72.4k & 13.2 & 8.1 \\
+14B & F4-D3 & 61 & 103.3k & 14.8 & 9.4 \\
+\bottomrule
+\end{tabular}
+\caption{Mean cost per run (selected conditions; all in \url{paper/tables/cost.md}). Tokens include
+reasoning. F4 times cover only the replay after the fork. Wall times depend on GPU type (A100 or A40; H200 for D2R).}
+\label{tab:cost}
+\end{table}
+
+
+
+
+
+\section{D4 Provenance Pilot}
+\label{app:d4}
+In the 49 FP3 pilot D4 runs (10 tasks, one trial), the researcher's handoff carried a \texttt{[call \#N]}
+tag in 11, and the executor made one lookup, of its own failed write rather than of a source. In a 10-run
+clean-D4 check after the executor was told about the tags, 4 handoffs were tagged and no lookup was made.
+The ``traced'' signal was 0/39 across D4 fault runs, and D4 equalled D0 in success under F2 and F4 (0
+solved in both). The full analysis is in \url{paper/analysis/d4d5.md}.
+
+\end{document}

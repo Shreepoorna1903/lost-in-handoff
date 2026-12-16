@@ -58,3 +58,29 @@ def test_plan_compares_recovery_with_its_blocking_defense():
     assert ("fault", "F2-D2R", "clean-D2R") in got and ("defense", "F2-D2R", "F2-D0") in got
     assert not any(x == "F4-D2R" and fam == "recovery" for fam, x, _ in got)  # no F4-D2 run
     assert [fam for fam, _, _ in got][-2:] == ["recovery", "recovery"]  # recovery family comes last
+
+
+def test_comma_joined_folders_are_one_model(tmp_path, monkeypatch):
+    """D2R ran on another cluster: its folder joins the main one and pairs with D2 by task."""
+    import json
+
+    import compare_eval
+    from compare_eval import compare
+
+    monkeypatch.setattr(compare_eval.M, "success", lambda r: r["success"])
+    monkeypatch.setattr(compare_eval.M, "condition_name", lambda r: r["condition_name"])
+
+    def save(folder, cond, task, ok):
+        d = tmp_path / folder / cond
+        d.mkdir(parents=True, exist_ok=True)
+        rec = {"task_id": task, "trial": 0, "condition_name": cond, "status": "ok",
+               "success": ok, "diff_vs_gold": None}
+        (d / f"task{task}__trial0.json").write_text(json.dumps(rec))
+
+    for t in range(4):
+        save("delta/qwen3-8b", "F4-D2", t, t == 0)
+        save("explorer/qwen3-8b", "F4-D2R", t, t < 3)
+    rows = compare([f"{tmp_path / 'delta/qwen3-8b'},{tmp_path / 'explorer/qwen3-8b'}"])
+    rec = [r for r in rows if r["family"] == "recovery"]
+    assert len(rec) == 1 and rec[0]["model"] == "qwen3-8b"
+    assert (rec[0]["x"], rec[0]["y"], rec[0]["n"], rec[0]["only_x"], rec[0]["only_y"]) == ("F4-D2R", "F4-D2", 4, 2, 0)

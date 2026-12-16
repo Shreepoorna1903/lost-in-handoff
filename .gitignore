@@ -7,9 +7,14 @@ __pycache__/
 .DS_Store
 vendor/
 dist/
-# run records: only the Colab pilot and the FP4 Delta runs are committed; local scratch runs stay out
+# run records: only the Colab pilot and the FP4 Delta and Explorer runs are committed; local scratch runs stay out
 runs/*
 !runs/colab_a100/
 !runs/delta/
+!runs/explorer/
 runs 2/
 runs-*.zip
+
+# LaTeX build output from compiling paper/report locally
+paper/report/*
+!paper/report/main.tex
